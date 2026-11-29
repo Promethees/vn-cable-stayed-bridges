@@ -100,12 +100,23 @@ add(id="cau-my-thuan-2", name_vi="Cầu Mỹ Thuận 2", name_en="Mỹ Thuận 2
 
 add(id="cau-cao-lanh", name_vi="Cầu Cao Lãnh", name_en="Cao Lãnh Bridge", status="completed",
     province="Đồng Tháp", province_former=["Đồng Tháp"], crosses="Sông Tiền",
-    roads=["CT.02"], construction_start=2013, opened=2018, main_span_m=350, total_length_m=2010,
-    width_m=24.5, lanes=4, cable_stayed_spans=1, span_arrangement="150 + 350 + 150 m", pylons="2 H-shaped pylons, 120 m",
+    roads=["CT.02"], construction_start=2013, opened=2018, main_span_m=350, total_length_m=2016,   # 2,015.7 m (Cheng 2023, VECC)
+    width_m=24.5, lanes=4, cable_stayed_spans=1, span_arrangement="150 + 350 + 150 m",
+    pylons="2 tháp chữ H bê tông cao 123,4 m (từ đỉnh bệ): hai chân thẳng đứng ôm ngoài mặt cầu, choãi nhẹ ra dưới mặt cầu; 1 dầm ngang trên ở ≈0,6 chiều cao trên mặt cầu (đáy vát góc) và dầm ngang dưới đỡ dầm chủ; 128 dây văng trắng, 2 mặt phẳng, 16 dây mỗi bên",
+    cost="≈3,037 tỷ VND (package CW1B; USD 145 M)",
+    investor="Cửu Long CIPM (Bộ GTVT); design JV Wilbur Smith Associates – WSP Finland – Yooshin; contractor CRBC – Vinaconex E&C",
     lat=10.4126, lng=105.6518,
     images=[img(U+"5/57/C%E1%BA%A7u_Cao_L%C3%A3nh.jpg", "Bùi Thụy Đào Nguyên", "CC BY-SA 4.0", C+"C%E1%BA%A7u_Cao_L%C3%A3nh.jpg")],
-    sources=[W+"Cao_Lãnh_Bridge", LIST, OSM], confidence="verified",
-    notes="Road code from OpenStreetMap (CT.02 / Đường Hồ Chí Minh). Opened 27/5/2018.")
+    sources=[W+"Cao_Lãnh_Bridge", LIST, OSM,
+             # round 15 (brief-r15-cao-lanh.md)
+             "https://www.atlantis-press.com/article/125995104.pdf",   # Cheng 2023: general layout + section, 128 stays, 123.4 m
+             "https://vncnec.com.vn/vi/khanh-thanh-cau-cao-lanh-dong-thap/",   # Vinaconex E&C: H 123.4 m, 37.5 m, CW1B
+             "https://tuoitre.vn/plo/hop-long-cau-cao-lanh-va-cau-vam-cong-post451582.html",   # closure 9/2017
+             "https://vietnamnet.vn/khanh-thanh-cau-cao-lanh-cau-lon-thu-3-vuot-song-tien-453382.html",   # opening
+             "https://vecc.com.vn/project/cau-cao-lanh-qua-song-tien/?lang=en",   # 2,015.7 m
+             "https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Cao_L%C3%A3nh",
+             "https://vtcnews.vn/thong-xe-cay-cau-lon-thu-2-o-mien-tay-d401815.html"], confidence="verified",
+    notes="Main span 350 m in a 150 + 350 + 150 m stayed unit (semi-floating, no auxiliary piers). Bridge 2,015.7 m (Cheng 2023, VECC; plaque 2,027.7 m), route 7.8 km (CMDCP, Australian grant + ADB loan). Owner Cửu Long CIPM; design JV WSA – WSP Finland – Yooshin; built by CRBC – Vinaconex E&C. H pylons 123.4 m above the pile cap (press often 120 m), 128 white stays in two planes, Pi-section concrete girder 27.5 m (24.5 m between barriers, 4 + 2 lanes), clearance 37.5 m; 24 bored piles D2.5 m (85–120 m) per pylon. Road code from OpenStreetMap (CT.02 / Đường Hồ Chí Minh). Started 19/10/2013, closure 1/9/2017, opened 27/5/2018.")
 
 add(id="cau-nhat-tan", name_vi="Cầu Nhật Tân", name_en="Nhật Tân Bridge", status="completed",
     province="Hà Nội", province_former=["Hà Nội"], crosses="Sông Hồng",
@@ -451,8 +462,9 @@ M3D = {
  # fallback only: research/shapes/cau-my-thuan-2.json (pass 2) wins; kept in step with it (round 13)
  "cau-my-thuan-2": m3d([150, 350, 150], "inverted_Y", [125.5, 125.5], "total", 2, "semi_fan", 28.0, "concrete", cps=16,
     notes="Fallback; see research/shapes/cau-my-thuan-2.json (round 13: A pylons, tip 125.5 m above datum, 119.5 m above the cap; deck 28.5 + crest 13.5; 128 stays)."),
- "cau-cao-lanh": m3d([150, 350, 150], "H", [120, 120], "total", 2, "semi_fan", 24.5, "concrete", conf="verified",
-    notes="Spans, H-shaped 120 m towers and deck width per Wikipedia. Cable pattern (semi-fan) from photos."),
+ # fallback only: research/shapes/cau-cao-lanh.json (pass 2) wins; kept in step with it (round 15)
+ "cau-cao-lanh": m3d([150, 350, 150], "H", [123.4, 123.4], "total", 2, "semi_fan", 27.5, "concrete", cps=16,
+    notes="Fallback; see research/shapes/cau-cao-lanh.json (round 15: H pylons 123.4 m above the cap, Pi girder 27.5 m, deck 31.3 + crest 9.5, 128 stays)."),
  "cau-nhat-tan": m3d([150, 300, 300, 300, 300, 150], "A", [110, 110, 110, 110, 110], "total", 2, "fan", 33.2, "composite",
     notes="150+4×300+150 m, five A-shaped pylons ≈110 m (Wikipedia). Steel–concrete composite girder. Fan pattern from photos."),
  "cau-phuoc-khanh": m3d([149.5, 300, 149.5], "H", [135.8, 135.8], "total", 2, "semi_fan", 21.75,
@@ -573,6 +585,8 @@ PRESS = {
     press("https://image.sggp.org.vn/1200x630/Uploaded/2026/cdjwzdjwp/2023_10_14/cong-trinh-giao-thong-cau-my-thuan-2-sung-sung-noi-doi-bo-song-tien-9597.jpg.webp", "Sài Gòn Giải Phóng", "https://www.sggp.org.vn/khoanh-khac-cau-my-thuan-2-noi-lien-doi-bo-song-tien-post709756.html", "photo 10/2023 (closure)"),
     press("https://tedi.vn/wp-content/uploads/2024/11/Mythuan2_1-1024x573.jpg", "TEDI", "https://tedi.vn/project/my-thuan-2-bridge/?lang=en", "completed pylon T16"),   # round 13
     press("https://tecco1.vn/upload/source/cau-my-thuan-12.jpg", "Tecco1", "https://tecco1.vn/xem-du-an/cau-my-thuan-2", "drone near-elevation (completed)")],   # round 13
+ "cau-cao-lanh": [
+    press("https://cdn2.tuoitre.vn/nld/2018/3/2/20180228113224-15199666084682048706659.jpg", "Người Lao Động", "https://tuoitre.vn/nld/thoi-su/ngam-cau-cao-lanh-bac-qua-song-tien-truoc-ngay-thong-xe-20180302121407657.htm", "on the deck axis")],   # round 15
 }
 
 # ---------------- CURATED WIKIMEDIA COMMONS IMAGES (1280px thumbnails) ----------------
@@ -689,7 +703,7 @@ NAV = {
  "cau-phu-my": nav(45, 250, "45 m within a 250 m wide navigation zone", "https://www.tandfonline.com/doi/abs/10.2749/101686610792016664"),
  "cau-binh-khanh": nav(55, 242, "VECC: 55 m, L = 242 m; 20,000 DWT design vessel", "https://vecc.com.vn/project/duong-cao-toc-ben-luc-long-thanh/?lang=en"),
  "cau-my-thuan": nav(37.5, 110, None, "https://tedi.vn/project/cau-my-thuan/"),
- "cau-cao-lanh": nav(37.5, None, None, "https://vtcnews.vn/thong-xe-cay-cau-lon-thu-2-o-mien-tay-d401815.html"),
+ "cau-cao-lanh": nav(37.5, None, "37.5 m above high water (channel width not published)", "https://vncnec.com.vn/vi/khanh-thanh-cau-cao-lanh-dong-thap/"),   # round 15: Vinaconex E&C
  "cau-phuoc-khanh": nav(55, 242, None, "https://vecc.com.vn/project/duong-cao-toc-ben-luc-long-thanh/?lang=en"),
  "cau-rach-mieu": nav(37.5, 70, None, "https://nguoiquansat.vn/cay-cau-day-vang-dau-tien-do-viet-nam-xay-dung-se-cam-o-to-trong-3-ngay-150152.html"),
  "cau-rach-mieu-2": nav(37.5, 110, "main channel; secondary channel 220 m × 30 m", "https://daibieunhandan.vn/du-an-cau-rach-mieu-2-dua-vao-khai-thac-som-hon-5-thang-10383788.html"),
@@ -1311,7 +1325,7 @@ for b in B:
         assert "rounded" not in b["pylons_en"] and "twin swords" not in b["pylons_en"] and "song kiếm" not in b["pylons"], "no Long Hưng / old crown text"
         assert "24,003" in b["cost"] and "TEDI" in b["investor"] and "37 m" not in m["notes"], (b["cost"], m["notes"])
         assert any("dantri.com.vn" in u for u in b["sources"]) and any("152342" in u for u in b["sources"]), b["sources"]
-    G15_OK = {"cau-tu-lien", "cau-phuoc-an", "cau-cat-lai", "cau-thuan-an", "cau-cua-hoi", "cau-my-thuan-2"}   # G15 main_stay_deck_m opt-in (r9 Phước An, r10 Cát Lái, Thuận An, r12 Cửa Hội, r13 Mỹ Thuận 2, r14 Tứ Liên)
+    G15_OK = {"cau-tu-lien", "cau-phuoc-an", "cau-cat-lai", "cau-thuan-an", "cau-cua-hoi", "cau-my-thuan-2", "cau-cao-lanh"}   # G15 main_stay_deck_m opt-in (r9 Phước An, r10 Cát Lái, Thuận An, r12 Cửa Hội, r13 Mỹ Thuận 2, r14 Tứ Liên, r15 Cao Lãnh)
     assert b["id"] == "cau-tu-lien" or "stay_order" not in m, (b["id"], "G19 opt-in")
     assert b["id"] in G15_OK or "main_stay_deck_m" not in m, (b["id"], "G15 opt-in")
     assert b["id"] == "cau-phuoc-an" or "deck_closed" not in m, (b["id"], "G16 opt-in")
@@ -1402,6 +1416,27 @@ for b in B:
         assert b["width_m"] == 38.3 and b["span_arrangement"] == "165 + 350 + 165 m" and b["lanes"] == 8, b
         assert "Cổng Mặt Trời" in b["pylons"] and "Sun Gate" in b["pylons_en"] and b["confidence"] == "needs_check", b
         assert "derived" not in m["notes"] and "Width 32.3–38.3" not in b["notes"], (m["notes"], b["notes"])
+    if b["id"] == "cau-cao-lanh":   # round 15 (brief-r15-cao-lanh.md): H legs vertical above the deck, splayed below to a rectangular cap; haunched upper beam
+        pc = m["pylon_custom"]
+        assert m["spans_m"] == [150, 350, 150] and "auxiliary_piers_m" not in m and b["span_arrangement"] == "150 + 350 + 150 m", m
+        assert m["pylon_heights_m"] == [123.4, 123.4] and m["pylon_height_ref"] == "total", m
+        assert M3D["cau-cao-lanh"]["pylon_heights_m"] == [123.4, 123.4], "fallback in step"
+        assert m["deck_elevation_m"] == 31.3 and m["deck_crest_m"] == 9.5 and m["deck_depth_m"] == 2.2, m
+        assert m["deck_width_m"] == 27.5 and b["width_m"] == 24.5, (m["deck_width_m"], b["width_m"])
+        assert m["cables_per_side"] == 16 and m["cable_planes"] == 2 and m["cable_pattern"] == "semi_fan", m
+        assert m["main_stay_deck_m"] == [14, 169] and m["back_stay_deck_m"] == [14, 146], m
+        assert "stay_order" not in m and "colour_mode" not in m and m["stay_colour"] == "white", m
+        assert len(pc["legs"]) == 2, pc
+        assert [l["centerline"][-1] for l in pc["legs"]] == [[0, 88.4, -16.5], [0, 88.4, 16.5]], "vertical legs to free tips at 88.4"
+        assert [l["centerline"][0] for l in pc["legs"]] == [[0, -28.83, -19.0], [0, -28.83, 19.0]], "legs splay out to the cap"
+        assert all([0, 0, s * 16.5] in l["centerline"] for l, s in zip(pc["legs"], (-1, 1))), "legs at ±16.5 at the deck"
+        assert "crossbeams_y_m" not in pc and len(pc["panels"]) == 2 and pc["panels"][0]["top"][0][1] == 55.0, "both beams are panels"
+        assert pc["pile_cap"] == {"length_x_m": 18.5, "width_z_m": 49, "top_y_m": -28.83, "thickness_m": 5.35, "rounded_ends": False}, pc["pile_cap"]
+        assert [(z["leg"], z["y_from_m"], z["y_to_m"]) for z in pc["anchor_zone"]] == [(0, 57, 86), (1, 57, 86)], pc["anchor_zone"]
+        assert b["nav_clearance"]["height_m"] == 37.5 and "vncnec" in b["nav_clearance"]["source"], b["nav_clearance"]
+        assert "123,4" in b["pylons"] and "123.4" in b["pylons_en"], b
+        assert "r15:" in m["notes"] and "One Commons photo" not in m["notes"] and "Colour: concrete" not in m["notes"], m["notes"]
+        assert any("atlantis-press" in u for u in b["sources"]) and b["total_length_m"] == 2016, b["sources"]
     if b["id"] == "cau-my-thuan-2":   # round 13 (brief-r13-my-thuan-2.md): A legs to a flat-topped slot, solid head, diamond foot on a pointed-hexagon cap
         pc = m["pylon_custom"]
         assert m["spans_m"] == [150, 350, 150] and "auxiliary_piers_m" not in m, m

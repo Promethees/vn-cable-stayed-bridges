@@ -1,6 +1,6 @@
 {
- "pylons_vi": "2 tháp chữ H, 1 dầm ngang giữa, cao 123,4 m",
- "pylons_en": "2 H-shaped pylons with one mid cross-beam, 123.4 m",
+ "pylons_vi": "2 tháp chữ H bê tông cao 123,4 m (từ đỉnh bệ): hai chân thẳng đứng ôm ngoài mặt cầu, choãi nhẹ ra dưới mặt cầu; 1 dầm ngang trên ở ≈0,6 chiều cao trên mặt cầu (đáy vát góc) và dầm ngang dưới đỡ dầm chủ; 128 dây văng trắng, 2 mặt phẳng, 16 dây mỗi bên",
+ "pylons_en": "2 concrete H pylons, 123.4 m above the pile cap: vertical legs just outside the deck, splaying slightly below it; one upper cross-beam at ≈0.6 of the above-deck height (haunched soffit) and a lower beam under the girder; 128 white stays in two planes, 16 per side",
  "model3d": {
   "spans_m": [
    150,
@@ -13,112 +13,207 @@
    123.4
   ],
   "pylon_height_ref": "total",
+  "deck_elevation_m": 31.3,
+  "deck_crest_m": 9.5,
+  "deck_depth_m": 2.2,
   "cable_planes": 2,
   "cable_pattern": "semi_fan",
-  "deck_width_m": 24.5,
+  "cables_per_side": 16,
+  "main_stay_deck_m": [
+   14,
+   169
+  ],
+  "back_stay_deck_m": [
+   14,
+   146
+  ],
+  "deck_width_m": 27.5,
   "deck_type": "concrete",
+  "pylon_colour": "#d9d8d2",
+  "stay_colour": "white",
   "confidence": "estimated",
+  "notes": "r15: Main bridge 150 + 350 + 150 m, semi-floating PC cable-stayed bridge, no auxiliary piers (anchor piers P17/P20 only; Cheng 2023, general layout). Double-ribbed Pi girder 27.5 m wide overall (24.5 m between the outer barriers, the press figure), 2.2 m deep, cast by asymmetric double cantilever in 10.4 m segments (0#-1# block 32 m, 15 main + 12 side segments, 6 m mid-span closure). H pylons 123.4 m from the pile-cap top (Cheng; Vinaconex E&C, Tuổi Trẻ, VietNamNet; press 120 m and vi-wiki 123 m are rounded), 33 lifts; on the layout drawing ≈88-89 m above the deck at the pylon and ≈35 m from the deck down to the cap. Drawn with the cap top ≈3 m above the water: deck 31.3 m at the unit ends, ≈38.0 m at the pylons, 40.8 m at mid-span (crest 9.5 m; the drawing shows ≈5 m end-to-pylon and ≈4 m pylon-to-mid-span rise), tip ≈126.4 m above the water. Legs vertical above the deck (centres ±16.5 m, just outside the deck), splaying slightly to ±19 m at the cap; one upper cross-beam ≈50-55 m above the deck with haunched soffit corners, a deep lower beam under the girder carrying the bearings. Rectangular pile cap ≈18.5 × 49 m on 24 bored piles D2.5 m (85-120 m long). 128 stays = 16 per side per plane (two planes, semi-fan), anchored on the legs above the upper beam (≈57-86 m above the deck); deck anchors ≈14-169 m (main, 10.4 m spacing) and ≈14-146 m (side; real layout is 10.4 m spacing to ≈133 m plus three stays bunched at ≈138-146 m over the anchor pier). Light-grey concrete, white stay sheaths; pylons lit magenta at night (not modelled). Clearance 37.5 m above high water (Vinaconex E&C, en-wiki). Geometry from the Cheng 2023 general layout and cross-section and from Commons / Tuổi Trẻ-NLĐ photos (brief-r15-cao-lanh.md).",
   "pylon_custom": {
-   "description": "H pylon like Mỹ Thuận: two near-vertical legs just outside the deck, straight to the footing; cross-beams under the deck and at ≈45% of the above-deck height; stays anchor in the leg tops. Pylons lit magenta at night.",
+   "description": "H pylon (Cao Lãnh): two legs, vertical above the deck just outside its edges and splaying slightly outward below it to a rectangular pile cap; a deep lower cross-beam under the girder (bearings) and one upper cross-beam at ≈0.6 of the above-deck height with haunched (filleted) soffit corners. Stays in two vertical planes anchored on the legs above the upper beam.",
    "legs": [
     {
      "centerline": [
       [
        0,
-       -38,
-       -13.8
+       -28.83,
+       -19.0
+      ],
+      [
+       0,
+       -14.0,
+       -17.75
       ],
       [
        0,
        0,
-       -13.8
+       -16.5
       ],
       [
        0,
-       42.0,
-       -13.5
+       44.0,
+       -16.5
       ],
       [
        0,
-       84,
-       -13.2
+       88.4,
+       -16.5
       ]
      ],
-     "width_base_m": 4.5,
-     "width_top_m": 3.0,
-     "depth_base_m": 6.0,
-     "depth_top_m": 4.0
+     "width_base_m": 5.0,
+     "width_top_m": 3.6,
+     "depth_base_m": 7.0,
+     "depth_top_m": 4.4
     },
     {
      "centerline": [
       [
        0,
-       -38,
-       13.8
+       -28.83,
+       19.0
+      ],
+      [
+       0,
+       -14.0,
+       17.75
       ],
       [
        0,
        0,
-       13.8
+       16.5
       ],
       [
        0,
-       42.0,
-       13.5
+       44.0,
+       16.5
       ],
       [
        0,
-       84,
-       13.2
+       88.4,
+       16.5
       ]
      ],
-     "width_base_m": 4.5,
-     "width_top_m": 3.0,
-     "depth_base_m": 6.0,
-     "depth_top_m": 4.0
+     "width_base_m": 5.0,
+     "width_top_m": 3.6,
+     "depth_base_m": 7.0,
+     "depth_top_m": 4.4
     }
    ],
-   "crossbeams_y_m": [
-    -3,
-    38
+   "panels": [
+    {
+     "top": [
+      [
+       -15.5,
+       55.0
+      ],
+      [
+       15.5,
+       55.0
+      ]
+     ],
+     "bottom": [
+      [
+       -15.5,
+       47.8
+      ],
+      [
+       -14.0,
+       48.6
+      ],
+      [
+       -10.5,
+       50.4
+      ],
+      [
+       10.5,
+       50.4
+      ],
+      [
+       14.0,
+       48.6
+      ],
+      [
+       15.5,
+       47.8
+      ]
+     ],
+     "depth_m": 3.6
+    },
+    {
+     "top": [
+      [
+       -17.0,
+       -2.15
+      ],
+      [
+       17.0,
+       -2.15
+      ]
+     ],
+     "bottom": [
+      [
+       -17.0,
+       -6.75
+      ],
+      [
+       17.0,
+       -6.75
+      ]
+     ],
+     "depth_m": 6.0
+    }
    ],
+   "pile_cap": {
+    "length_x_m": 18.5,
+    "width_z_m": 49,
+    "top_y_m": -28.83,
+    "thickness_m": 5.35,
+    "rounded_ends": false
+   },
    "anchor_zone": [
     {
-     "y_from_m": 45,
-     "y_to_m": 82,
+     "y_from_m": 57,
+     "y_to_m": 86,
      "leg": 0
     },
     {
-     "y_from_m": 45,
-     "y_to_m": 82,
+     "y_from_m": 57,
+     "y_to_m": 86,
      "leg": 1
     }
    ],
    "mirror_for_other_pylons": true,
    "reference_images": [
-    "https://commons.wikimedia.org/wiki/File:Cầu_Cao_Lãnh.jpg"
+    "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_Cao_L%C3%A3nh.jpg",
+    "https://www.atlantis-press.com/article/125995104.pdf",
+    "https://cdn2.tuoitre.vn/nld/2018/3/2/20180228113224-15199666084682048706659.jpg",
+    "https://cdn2.tuoitre.vn/nld/2018/3/2/20180131121043-1519966185489131638329.jpg"
    ]
-  },
-  "colour": "concrete; magenta night lighting",
-  "notes": "Pylon height 123.4 m (press; was 120 m). One Commons photo; form matches Mỹ Thuận (same Australian-funded family)."
+  }
  },
  "id": "cau-cao-lanh",
  "review": [
   "Height 120 m (press says 123.4 m); no cross-beam positions",
   "Height 123.4 m, beams under deck and ≈38 m above deck, anchor zone",
-  "Medium: 1 Commons photo"
+  "Medium: 1 Commons photo",
+  "Round 15: Cheng 2023 general layout + section: legs vertical above the deck at ±16.5 and splayed below to a rectangular cap (≈18.5 × 49 m); haunched upper beam 47.8/50.4–55 m (panel) and a lower beam panel; anchors 57–86 m; deck 27.5 m, 31.3 + crest 9.5 (38.0 at the pylons, 40.8 mid-span); 16 stays per side at 14–169 / 14–146 m; white stays"
  ],
  "checklist": {
-  "foot below deck": "pass (straight)",
-  "legs at deck": "pass",
+  "foot below deck": "pass (splayed to ±19 on a rectangular cap)",
+  "legs at deck": "pass (inner faces just outside the 27.5 m deck; lower beam under the girder)",
   "merge height": "n/a (H)",
-  "crossbeams": "pass (under deck + ≈38 m)",
-  "head": "pass",
-  "proportions": "pass (123.4 m)",
-  "stays": "pass",
-  "deck / aux piers": "pass",
-  "colour": "limited (magenta night lighting not modelled)"
+  "crossbeams": "pass (haunched upper beam ≈0.6 H; lower beam)",
+  "head": "pass (two free flat tips, 88.4 m above the deck)",
+  "proportions": "pass (123.4 m from the cap; ≈89 m above the deck)",
+  "stays": "pass (2 planes, 16 per side, anchors above the upper beam)",
+  "deck / aux piers": "pass (none; crest)",
+  "colour": "pass (light grey, white stays; magenta night lighting not modelled)"
  },
  "pass2": true,
- "compare": "research/compare/cau-cao-lanh.png"
+ "compare": "Cheng 2023 general layout + Commons low oblique + NLĐ deck-axis photo; renders brief-r15",
+ "notes": "H pylons (vertical legs, haunched upper beam ≈0.6 up, lower beam under the girder) on rectangular caps; 128 white stays in two planes anchored above the upper beam; Pi girder 27.5 m with a ≈9.5 m crest."
 }

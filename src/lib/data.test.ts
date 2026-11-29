@@ -807,7 +807,7 @@ describe.each(files)('%s', (file) => {
     expect(Math.min(...mainXs.filter((x) => x > 262.5)) - Math.max(...mainXs.filter((x) => x < 262.5))).toBeCloseTo(40, 6);
     // G15/G16 are opt-in: G16 deck_closed only Phước An; G15 main_stay_deck_m Phước An, Cát Lái and Thuận An (r10)
     expect(bridges.filter((x) => x.model3d?.deck_closed).map((x) => x.id)).toEqual(['cau-phuoc-an']);
-    expect(bridges.filter((x) => x.model3d?.main_stay_deck_m).map((x) => x.id).sort()).toEqual(['cau-cat-lai', 'cau-cua-hoi', 'cau-my-thuan-2', 'cau-phuoc-an', 'cau-thuan-an', 'cau-tu-lien']);
+    expect(bridges.filter((x) => x.model3d?.main_stay_deck_m).map((x) => x.id).sort()).toEqual(['cau-cao-lanh', 'cau-cat-lai', 'cau-cua-hoi', 'cau-my-thuan-2', 'cau-phuoc-an', 'cau-thuan-an', 'cau-tu-lien']);
     // G19 stay_order is opt-in: only Tứ Liên (crossed stays, round 14)
     expect(bridges.filter((x) => x.model3d?.stay_order !== undefined).map((x) => x.id)).toEqual(['cau-tu-lien']);
   });
@@ -1232,6 +1232,78 @@ describe.each(files)('%s', (file) => {
         expect(d).toBeLessThan((c.back ? 145 : 167) + 1e-6);
         expect(c.top[1] - deck).toBeGreaterThan(50 - 0.5);
         expect(c.top[1] - deck).toBeLessThan(84 + 0.5);
+      }
+    }
+  });
+
+  it('Cao Lãnh (round 15): H legs vertical above the deck, splayed below to a rectangular cap, haunched upper beam, crested 27.5 m deck, 128 white stays anchored above the beam', () => {
+    const b = bridges.find((x) => x.id === 'cau-cao-lanh');
+    if (!b?.model3d?.pylon_custom || file.endsWith('.sample.json')) return;
+    const m = b.model3d;
+    const pc = m.pylon_custom!;
+    expect(m.spans_m).toEqual([150, 350, 150]);
+    expect(m.auxiliary_piers_m).toBeUndefined();
+    expect(b.span_arrangement).toBe('150 + 350 + 150 m');
+    expect(m.pylon_heights_m).toEqual([123.4, 123.4]);
+    expect(m.pylon_height_ref).toBe('total');
+    expect(m.deck_elevation_m).toBe(31.3);
+    expect(m.deck_crest_m).toBe(9.5);
+    expect(m.deck_depth_m).toBe(2.2);
+    expect(m.deck_width_m).toBe(27.5);
+    expect(b.width_m).toBe(24.5);
+    expect(b.total_length_m).toBe(2016);
+    expect(m.cables_per_side).toBe(16);
+    expect(m.cable_planes).toBe(2);
+    expect(m.cable_pattern).toBe('semi_fan');
+    expect(m.main_stay_deck_m).toEqual([14, 169]);
+    expect(m.back_stay_deck_m).toEqual([14, 146]);
+    expect(m.stay_order).toBeUndefined();
+    expect(m.colour_mode).toBeUndefined();
+    expect(m.stay_colour).toBe('white');
+    expect(m.notes).toContain('r15:');
+    expect(m.notes).not.toContain('One Commons photo');
+    expect(m.notes).not.toContain('Colour: concrete');
+    expect(b.nav_clearance?.height_m).toBe(37.5);
+    expect(b.nav_clearance?.source).toContain('vncnec');
+    expect(b.pylons).toContain('123,4');
+    expect(b.pylons_en).toContain('123.4');
+    expect(b.investor).toContain('Vinaconex');
+    expect(b.sources.some((u) => u.includes('atlantis-press'))).toBe(true);
+    expect(pc.crossbeams_y_m).toBeUndefined();
+    expect(pc.panels).toHaveLength(2);
+    expect(pc.panels![0].top[0][1]).toBe(55);
+    expect(pc.legs).toHaveLength(2);
+    expect(pc.legs.map((l) => l.centerline.at(-1))).toEqual([[0, 88.4, -16.5], [0, 88.4, 16.5]]);
+    expect(pc.legs.map((l) => l.centerline[0])).toEqual([[0, -28.83, -19], [0, -28.83, 19]]);
+    expect(pc.legs[0].centerline).toContainEqual([0, 0, -16.5]);
+    expect(pc.legs[1].centerline).toContainEqual([0, 0, 16.5]);
+    expect(pc.pile_cap).toEqual({ length_x_m: 18.5, width_z_m: 49, top_y_m: -28.83, thickness_m: 5.35, rounded_ends: false });
+    expect(pc.anchor_zone.map((z) => [z.leg, z.y_from_m, z.y_to_m])).toEqual([[0, 57, 86], [1, 57, 86]]);
+    const g = buildBridgeGeometry(m, b.status, { navClearance: b.nav_clearance })!;
+    expect(g.warnings).toEqual([]);
+    // deck 31.3 at the unit ends (not raised by the 37.5 m clearance), ≈38.05 at the pylons, 40.8 at mid-span
+    expect(g.deckElevation).toBe(31.3);
+    expect(g.auxiliaryPiers).toEqual([]);
+    expect(g.pylons.map((p) => p.x)).toEqual([150, 500]);
+    expect(Math.abs(g.deckY(150) - 38.05)).toBeLessThanOrEqual(0.01);
+    expect(g.deckY(325)).toBeCloseTo(40.8, 6);
+    expect(g.cables).toHaveLength(128);
+    for (const p of g.pylons) {
+      const deck = g.deckY(p.x);
+      expect(p.heightAboveDeck).toBeCloseTo(88.4, 6);
+      // label from the water: 123.4 m above the cap + the cap ≈3 m above the water
+      expect(Math.round(p.labelHeight)).toBe(126);
+      expect(p.caps).toHaveLength(1);
+      // 16 stays per side per plane, in two planes; main anchors 14–169 m, back anchors 14–146 m; pylon anchors 57–86 m above the deck
+      const own = g.cables.filter((c) => c.pylon === p.index);
+      expect(own.filter((c) => c.back)).toHaveLength(32);
+      expect(own.filter((c) => !c.back)).toHaveLength(32);
+      for (const c of own) {
+        const d = Math.abs(c.deck[0] - p.x);
+        expect(d).toBeGreaterThan(14 - 1e-6);
+        expect(d).toBeLessThan((c.back ? 146 : 169) + 1e-6);
+        expect(c.top[1] - deck).toBeGreaterThan(57 - 0.5);
+        expect(c.top[1] - deck).toBeLessThan(86 + 0.5);
       }
     }
   });
