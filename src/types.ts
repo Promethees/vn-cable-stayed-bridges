@@ -119,6 +119,17 @@ export interface Model3D {
   /** G21: how far the start / end bank slabs extend into the stayed unit, metres from station 0 / from totalLength
    *  (default [0, 0]); each clamped so the bank stops ≥ 15 m short of the nearest pylon (warning) */
   bank_into_unit_m?: [number, number];
+  /** G22: back stays anchored in the ground instead of on the deck. Stay t (0 = nearest the pylon) lands at
+   *  from + (to − from)·t, each tuple [d, z, y]: d metres from the pylon station toward the unit end (may lie beyond
+   *  the unit end, on the bank), z ≥ 0 lateral offset mirrored per back plane (plane 0 → −z, plane 1 → +z; one plane:
+   *  z as given), y ≥ 0 height above water. back_stay_count / back_stay_planes / back_stay_order apply unchanged; wins
+   *  over back_stay_deck_m (warning); ignored for harp (warning). Optional concrete plinth along each anchor row.
+   *  Trần Thị Lý: from [250, 18.5, 4] to [270, 35, 4] (west bank beside the approach road) */
+  back_stay_ground?: {
+    from: [number, number, number];
+    to: [number, number, number];
+    plinth?: { width_m: number; height_m: number };
+  };
   /** G16: the deck is continuous (all closures done) although the bridge is not open: an under-construction bridge
    *  draws the full deck with no form travellers (the status is unchanged) */
   deck_closed?: boolean;

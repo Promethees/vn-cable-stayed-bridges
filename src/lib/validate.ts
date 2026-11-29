@@ -46,6 +46,13 @@ export function model3dProblems(v: unknown): string[] {
   if (v.back_stay_order !== undefined && v.back_stay_order !== 'normal' && v.back_stay_order !== 'reversed') p.push('back_stay_order');
   if (v.bank_into_unit_m !== undefined && !(Array.isArray(v.bank_into_unit_m) && v.bank_into_unit_m.length === 2 && v.bank_into_unit_m.every((x) => isNum(x) && x >= 0)))
     p.push('bank_into_unit_m');
+  if (v.back_stay_ground !== undefined) {
+    const gr = v.back_stay_ground as { from?: unknown; to?: unknown; plinth?: { width_m?: unknown; height_m?: unknown } } | null;
+    const tuple = (t: unknown) => Array.isArray(t) && t.length === 3 && t.every(isNum) && t[0] > 0 && t[1] >= 0 && t[2] >= 0;
+    const pl = gr?.plinth;
+    const plinthOk = pl === undefined || (typeof pl === 'object' && pl !== null && isNum(pl.width_m) && pl.width_m > 0 && isNum(pl.height_m) && pl.height_m > 0);
+    if (!gr || typeof gr !== 'object' || !tuple(gr.from) || !tuple(gr.to) || !plinthOk) p.push('back_stay_ground');
+  }
   if (v.deck_closed !== undefined && typeof v.deck_closed !== 'boolean') p.push('deck_closed');
   if (v.deck_section !== undefined && v.deck_section !== 'box' && v.deck_section !== 'truss') p.push('deck_section');
   if (v.deck_depth_m !== undefined && !(isNum(v.deck_depth_m) && v.deck_depth_m > 0)) p.push('deck_depth_m');

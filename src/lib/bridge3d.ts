@@ -61,6 +61,8 @@ export interface Cable {
   j: number;
   top: Vec3;
   deck: Vec3;
+  /** G22: the far end is a ground anchor (back_stay_ground), not on the deck */
+  ground?: true;
 }
 
 export interface Box {
@@ -133,8 +135,10 @@ export interface BridgeGeometry {
   deckDepthAt: (x: number) => number;
   /** vivid: G14 colour_mode "vivid" (hex colours keep their sRGB saturation); absent = muted */
   colours: { pylon?: string; stay?: string; backStay?: string; deck?: string; vivid?: true };
-  /** world bounds of the stay-cabled unit (no approaches) */
+  /** world bounds of the stay-cabled unit (no approaches; includes G22 ground anchors and plinths) */
   bounds: { min: Vec3; max: Vec3 };
+  /** G22: back-stay ground-anchor plinths (back_stay_ground.plinth), one per back plane, drawn in plain concrete */
+  anchorBlocks?: Box[];
   /** values derived because the data did not give them */
   derived: string[];
   warnings: string[];
@@ -629,6 +633,21 @@ export function buildBridgeGeometry(
     warnings.push('back_stay_order ignored for harp stays');
     backReversed = false;
   }
+  // G22: back stays anchored in the ground (Trần Thị Lý: two diagonal rows on the west bank beside the approach road).
+  // Stay t lands at from + (to − from)·t, [d along the bridge from the pylon toward the unit end, z mirrored per plane,
+  // y above water]; it may lie beyond the unit end. Wins over back_stay_deck_m; harp ignores it.
+  let ground = m.back_stay_ground;
+  if (ground && pattern === 'harp') {
+    warnings.push('back_stay_ground ignored for harp stays');
+    ground = undefined;
+  } else if (ground && backDeck) {
+    warnings.push('back_stay_deck_m ignored (back_stay_ground)');
+    backDeck = undefined;
+  }
+  const lerp3 = (a: Vec3, b: Vec3, t: number): Vec3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  /** G22: lateral sign of a back plane's ground anchors (plane 0 → −z, plane 1 → +z; one plane: z as given) */
+  const groundSign = (plane: number, n: number) => (n === 1 ? 1 : plane === 0 ? -1 : 1);
+  const anchorBlocks: Box[] = [];
 
   /** anchor zone, leg curve and face offset serving a cable plane of a custom pylon */
   // per-side anchor zones (G8): when any zone names a side, stays on the main / back side use only the zones for
@@ -720,9 +739,16 @@ export function buildBridgeGeometry(
           const tp = (back ? backReversed : reversed) ? 1 - t : t; // pylon-anchor parameter: 0 = lowest (G19/G20 reverse the pairing)
           let top: Vec3;
           let x: number;
+          let groundAt: Vec3 | undefined;
           if (harp) {
             top = atY(harp.yLow + (harp.yTop - harp.yLow) * t);
             x = top[0] + side * harp.k * (top[1] - yd);
+          } else if (back && ground) {
+            // G22: ground anchor (no built-deck check); the pylon anchor follows tp as for a deck anchor
+            const [d, gz, gy] = lerp3(ground.from, ground.to, t);
+            x = p.x + side * d;
+            groundAt = [x, gy, groundSign(plane, nPlanes) * gz];
+            top = p.custom ? customAnchor(pi, anchorPlane, tp, back, zN) : atY(H * (lo + (hi - lo) * tp));
           } else if (back && backDeck) {
             // G11: fixed back-side deck range, measured from the pylon station toward the unit end
             const toEnd = side < 0 ? p.x : totalLength - p.x;
@@ -750,13 +776,28 @@ export function buildBridgeGeometry(
             // normal order: outer stays anchor highest (no crossing); reversed (G19): outer stays lowest; fan: all at one point
             top = p.custom ? customAnchor(pi, anchorPlane, tp, back, zN) : atY(H * (lo + (hi - lo) * tp));
           }
-          if (!onBuiltDeck(x)) continue;
+          if (!groundAt && !onBuiltDeck(x)) continue;
           if (nPlanes !== planes && !bySide) {
             // split back stays leave the mast from its two faces
             const half = p.custom ? customHalfWidth(pi, top[1]) : builtInHalf;
             top = [top[0], top[1], top[2] + (plane === 0 ? -half : half)];
           }
-          cablesStation.push({ pylon: pi, side, plane, top, deck: [x, yd, deckZ(plane, nPlanes)], back, j });
+          if (groundAt) cablesStation.push({ pylon: pi, side, plane, top, deck: groundAt, back, j, ground: true });
+          else cablesStation.push({ pylon: pi, side, plane, top, deck: [x, yd, deckZ(plane, nPlanes)], back, j });
+        }
+        // G22 plinth: one concrete box per back plane from the `from` anchor to the `to` anchor, top at the anchor y
+        if (back && ground?.plinth) {
+          const sg = groundSign(plane, nPlanes);
+          const at = (g: Vec3): Vec3 => [p.x + side * g[0], g[2], sg * g[1]];
+          const a = at(ground.from);
+          const b = at(ground.to);
+          const dx = b[0] - a[0];
+          const dz = b[2] - a[2];
+          const run = Math.hypot(dx, dz);
+          const { width_m: w, height_m: h } = ground.plinth;
+          const block: Box = { c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - h / 2, (a[2] + b[2]) / 2], s: [Math.hypot(run, b[1] - a[1]), h, w], yaw: Math.atan2(-dz, dx) };
+          if (b[1] !== a[1]) block.pitch = Math.atan2(b[1] - a[1], run);
+          anchorBlocks.push(block);
         }
       }
     }
@@ -768,6 +809,9 @@ export function buildBridgeGeometry(
   const A = Math.min(m.approach_length_m ?? 0.15 * totalLength, 0.2 * totalLength);
   if (m.approach_length_m === undefined) derived.push('approach length');
   const bankH = 4;
+  // G22: an anchor beyond the unit end sits on the bank box (top at bankH); no auto-fix
+  if (cablesStation.some((c) => c.ground && (c.deck[0] < 0 || c.deck[0] > totalLength) && c.deck[1] < bankH))
+    warnings.push('back_stay_ground below bank top');
   const bankL = A + 80;
 
   // navigation clearance envelope under the main span(s), centred on the widest main span
@@ -965,6 +1009,7 @@ export function buildBridgeGeometry(
     p.caps = p.caps.map(mapMesh);
   }
   const cables = cablesStation.map((c) => ({ ...c, top: mapV(c.top), deck: mapV(c.deck) }));
+  const blocks = anchorBlocks.map(mapBox);
   const clearance: Clearance | undefined = clearanceStation && {
     ...clearanceStation,
     box: (() => {
@@ -981,6 +1026,18 @@ export function buildBridgeGeometry(
   for (const p of pylons) {
     pts.push(plan(p.x, E + p.heightAboveDeck, 0));
     for (const sw of [...p.sweeps, ...p.caps]) for (let i = 0; i < sw.positions.length; i += 3) pts.push([sw.positions[i], sw.positions[i + 1], sw.positions[i + 2]]);
+  }
+  // G22: ground anchors and plinth corners (plan footprint)
+  for (const c of cables) if (c.ground) pts.push(c.deck);
+  for (const bl of blocks) {
+    const cy = Math.cos(bl.yaw ?? 0);
+    const sy = Math.sin(bl.yaw ?? 0);
+    for (const u of [-0.5, 0.5])
+      for (const v of [-0.5, 0.5]) {
+        const lx = u * bl.s[0];
+        const lz = v * bl.s[2];
+        pts.push([bl.c[0] + lx * cy + lz * sy, bl.c[1], bl.c[2] - lx * sy + lz * cy]);
+      }
   }
   const min: Vec3 = [Infinity, Infinity, Infinity];
   const max: Vec3 = [-Infinity, -Infinity, -Infinity];
@@ -1031,6 +1088,7 @@ export function buildBridgeGeometry(
     yawAt,
     clearance,
     bounds: { min, max },
+    ...(blocks.length ? { anchorBlocks: blocks } : {}),
     derived,
     warnings,
   };

@@ -390,6 +390,8 @@ export class BridgeEngine {
       // footings read as plain concrete even when the pylon is coloured
       p.caps.forEach((sw) => this.sweep(sw, M.concrete));
     });
+    // G22: back-stay ground-anchor plinths
+    g.anchorBlocks?.forEach((b) => this.box(b, M.concrete));
     g.travellers.forEach((b) => this.box(b, M.traveller));
     void E;
 
@@ -566,6 +568,8 @@ export class BridgeEngine {
     const corners: THREE.Vector3[] = [];
     for (const x of [0, g.totalLength]) for (const z of [-hw, hw]) corners.push(new THREE.Vector3(...g.plan(x, E, z)).add(off));
     for (const p of g.pylons) corners.push(new THREE.Vector3(...g.plan(p.x, E + p.heightAboveDeck, 0)).add(off));
+    // G22: ground anchors off the deck are part of the unit
+    for (const c of g.cables) if (c.ground) corners.push(new THREE.Vector3(...c.deck).add(off));
     // find the distance at which every corner projects inside the viewport (binary search)
     const probe = this.camera.clone();
     probe.near = 0.1;
@@ -597,7 +601,14 @@ export class BridgeEngine {
     this.camera.updateProjectionMatrix();
     this.controls.minDistance = Math.max(60, 0.12 * g.totalLength);
     this.controls.maxDistance = 2.2 * dist;
-    const half = new THREE.Vector3(g.totalLength / 2, top, g.deckWidth / 2 + 20).multiplyScalar(1.2);
+    const half = new THREE.Vector3(g.totalLength / 2, top, g.deckWidth / 2 + 20);
+    // G22: widen the pan box to the ground anchors (centred like the root)
+    for (const c of g.cables)
+      if (c.ground) {
+        half.x = Math.max(half.x, Math.abs(c.deck[0] + off.x));
+        half.z = Math.max(half.z, Math.abs(c.deck[2] + off.z));
+      }
+    half.multiplyScalar(1.2);
     this.panBox.set(new THREE.Vector3(-half.x, 0, -half.z), new THREE.Vector3(half.x, half.y, half.z));
     if (jump) {
       this.camera.position.copy(pos);

@@ -1509,3 +1509,123 @@ describe('bank into the unit (G21)', () => {
     expect(model3dProblems({ ...base, bank_into_unit_m: [55, 0] })).not.toContain('bank_into_unit_m');
   });
 });
+
+describe('back stays anchored in the ground (G22)', () => {
+  // Trần Thị Lý-like (round 17): 2 × 15 crossed back stays to two diagonal ground rows on the west bank
+  const deckTtl: Partial<Model3D> = {
+    spans_m: [200, 230], auxiliary_piers_m: [50, 100, 150], pylon_shape: 'single', pylon_heights_m: [145], pylon_height_ref: 'total',
+    deck_elevation_m: 11, deck_width_m: 34.5, cable_planes: 1, back_stay_planes: 2, cable_pattern: 'semi_fan', cables_per_side: 33,
+    back_stay_count: 15, back_stay_order: 'reversed', bank_into_unit_m: [55, 0],
+    pylon_custom: {
+      description: 'TTL-like leaning blade',
+      legs: [
+        { centerline: [[0.4, -2, 0], [-13.8, 65, 0], [-28.5, 134, 0]], width_base_m: 6, width_top_m: 4, depth_base_m: 11, depth_top_m: 4.5 },
+        { centerline: [[0, -10.5, 0], [0, -6, 0], [0, -2, 0]], width_base_m: 12, width_top_m: 12, depth_base_m: 15, depth_top_m: 15 },
+      ],
+      anchor_zone: [{ y_from_m: 48, y_to_m: 126, leg: 0, side: 'main' }, { y_from_m: 68, y_to_m: 126, leg: 0, side: 'back' }],
+    },
+  };
+  const ground: NonNullable<Model3D['back_stay_ground']> = { from: [250, 18.5, 4], to: [270, 35, 4] };
+  const ttl: Partial<Model3D> = { ...deckTtl, back_stay_ground: ground };
+
+  it('TTL: 30 ground-anchored back stays at y 4, mirrored rows −50…−70, crossed pairing, main stays unchanged', () => {
+    const g = build(ttl);
+    expect(g.warnings).toEqual([]);
+    const E = g.deckY(g.pylons[0].x);
+    const back = g.cables.filter((c) => c.back);
+    expect(back).toHaveLength(30);
+    expect(back.every((c) => c.ground === true && c.deck[1] === 4)).toBe(true);
+    for (const [plane, sg] of [[0, -1], [1, 1]] as const) {
+      const row = back.filter((c) => c.plane === plane).sort((a, b) => a.j - b.j);
+      expect(row).toHaveLength(15);
+      expect(row.every((c) => sg * c.deck[2] >= 18.5 - 1e-9 && sg * c.deck[2] <= 35 + 1e-9)).toBe(true);
+      row.forEach((c, j) => {
+        expect(c.deck[0]).toBeCloseTo(-50 - (20 * j) / 14, 9);
+        expect(sg * c.deck[2]).toBeCloseTo(18.5 + (16.5 * j) / 14, 9);
+      });
+      expect(row[0].top[1] - E).toBeCloseTo(126, 6);
+      expect(row[14].top[1] - E).toBeCloseTo(68, 6);
+    }
+    const main = g.cables.filter((c) => !c.back);
+    expect(main).toHaveLength(33);
+    expect(JSON.stringify(main)).toBe(JSON.stringify(build(deckTtl).cables.filter((c) => !c.back)));
+    // the unit bounds reach the farthest anchors
+    expect(g.bounds.min[0]).toBeLessThanOrEqual(-70 + 1e-9);
+    expect(g.bounds.max[2]).toBeGreaterThanOrEqual(35 - 1e-9);
+  });
+
+  it('normal order: the stay nearest the pylon gets the lowest mast anchor', () => {
+    const g = build({ ...ttl, back_stay_order: 'normal' });
+    const E = g.deckY(g.pylons[0].x);
+    for (const plane of [0, 1]) {
+      const row = g.cables.filter((c) => c.back && c.plane === plane).sort((a, b) => a.j - b.j);
+      expect(row[0].top[1] - E).toBeCloseTo(68, 6);
+      expect(row[14].top[1] - E).toBeCloseTo(126, 6);
+    }
+  });
+
+  it('wins over back_stay_deck_m with a warning', () => {
+    const g = build({ ...ttl, back_stay_deck_m: [181, 195] });
+    expect(g.warnings).toContain('back_stay_deck_m ignored (back_stay_ground)');
+    expect(g.cables).toEqual(build(ttl).cables);
+  });
+
+  it('harp ignores it with a warning and keeps the deck anchors', () => {
+    const harp = build({ cable_pattern: 'harp', back_stay_ground: ground });
+    const plain = build({ cable_pattern: 'harp' });
+    expect(harp.warnings).toContain('back_stay_ground ignored for harp stays');
+    expect(harp.cables).toEqual(plain.cables);
+    expect(harp.cables.some((c) => c.ground)).toBe(false);
+    expect(harp.anchorBlocks).toBeUndefined();
+  });
+
+  it('plinth: one 3 × 1.5 m box per back plane, long axis from "from" to "to", top at the anchor y', () => {
+    const g = build({ ...ttl, back_stay_ground: { ...ground, plinth: { width_m: 3, height_m: 1.5 } } });
+    const blocks = g.anchorBlocks!;
+    expect(blocks).toHaveLength(2);
+    for (const [k, sg] of [[0, -1], [1, 1]] as const) {
+      const bl = blocks[k];
+      const a = [-50, 4, sg * 18.5];
+      const b = [-70, 4, sg * 35];
+      expect(bl.s[0]).toBeCloseTo(Math.hypot(20, 16.5), 9);
+      expect(bl.s[1]).toBe(1.5);
+      expect(bl.s[2]).toBe(3);
+      expect(bl.c[0]).toBeCloseTo((a[0] + b[0]) / 2, 9);
+      expect(bl.c[1] + bl.s[1] / 2).toBeCloseTo(4, 9);
+      expect(bl.c[2]).toBeCloseTo((a[2] + b[2]) / 2, 9);
+      // local +x (rotation about y by yaw) points from "from" to "to"
+      const yaw = bl.yaw ?? 0;
+      const len = Math.hypot(b[0] - a[0], b[2] - a[2]);
+      expect(Math.cos(yaw)).toBeCloseTo((b[0] - a[0]) / len, 9);
+      expect(-Math.sin(yaw)).toBeCloseTo((b[2] - a[2]) / len, 9);
+    }
+    // without a plinth there is no anchorBlocks field
+    expect('anchorBlocks' in build(ttl)).toBe(false);
+  });
+
+  it('warns when an anchor beyond the unit end is below the bank top', () => {
+    const g = build({ ...ttl, back_stay_ground: { from: [250, 18.5, 2], to: [270, 35, 2] } });
+    expect(g.warnings).toContain('back_stay_ground below bank top');
+    expect(build(ttl).warnings).not.toContain('back_stay_ground below bank top');
+  });
+
+  it('unset is identical to before', () => {
+    expect(JSON.stringify(build({ ...deckTtl, back_stay_ground: undefined }))).toBe(JSON.stringify(build(deckTtl)));
+    expect(JSON.stringify(build({ cable_pattern: 'semi_fan', back_stay_ground: undefined }))).toBe(JSON.stringify(build({ cable_pattern: 'semi_fan' })));
+  });
+
+  it('validation: 3-tuples of finite numbers, d > 0, z >= 0, y >= 0; plinth sizes > 0', () => {
+    const ok = (gr: unknown) => !model3dProblems({ ...base, back_stay_ground: gr } as unknown as Model3D).includes('back_stay_ground');
+    expect(ok(ground)).toBe(true);
+    expect(ok({ ...ground, plinth: { width_m: 3, height_m: 1.5 } })).toBe(true);
+    expect(ok({ from: [250, -18.5, 4], to: [270, 35, 4] })).toBe(false);
+    expect(ok({ from: [250, 18.5, Number.NaN], to: [270, 35, 4] })).toBe(false);
+    expect(ok({ from: [250, 18.5, 4] })).toBe(false);
+    expect(ok({ from: [250, 18.5], to: [270, 35, 4] })).toBe(false);
+    expect(ok({ from: [0, 18.5, 4], to: [270, 35, 4] })).toBe(false);
+    expect(ok({ from: [250, 18.5, -1], to: [270, 35, 4] })).toBe(false);
+    expect(ok({ ...ground, plinth: { width_m: 0, height_m: 1.5 } })).toBe(false);
+    expect(ok({ ...ground, plinth: { width_m: 3 } })).toBe(false);
+    expect(ok(null)).toBe(false);
+  });
+});

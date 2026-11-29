@@ -3427,8 +3427,8 @@
     "width_m": 34.5,
     "cable_stayed_spans": 1,
     "span_arrangement": "4 × 50 + 230 m (cầu chính 430 m); toàn cầu 4×50 + 230 + 45 + 4×50 + 30 + 26 = 731 m",
-    "pylons": "1 tháp BTCT nghiêng 12° về phía Tây, tiết diện chữ V, cao 145 m (134 m trên mặt cầu); dây văng 3 mặt phẳng: 33 dây nhịp chính (1 mặt phẳng giữa), 30 dây neo sau màu đỏ (2 mặt phẳng xoắn, dây đan chéo) neo vào đầu dầm trên bờ Tây (mố S1)",
-    "pylons_en": "1 RC pylon leaning 12° west, V-section, 145 m (134 m above deck); three stay planes: 33 main-span stays in one central plane, 30 red back stays in two twisted planes of crossed stays, anchored at the girder end on the west bank (abutment S1)",
+    "pylons": "1 tháp BTCT nghiêng 12° về phía Tây, tiết diện chữ V, cao 145 m (134 m trên mặt cầu); dây văng 3 mặt phẳng: 33 dây nhịp chính (1 mặt phẳng giữa), 30 dây neo sau màu cam (2 mặt phẳng xoắn, dây đan chéo) choãi ra ngoài mép cầu, neo xuống đất ở bờ Tây hai bên đường dẫn, cách mố S1 ≈50–70 m",
+    "pylons_en": "1 RC pylon leaning 12° west, V-section, 145 m (134 m above deck); three stay planes: 33 main-span stays in one central plane, 30 orange back stays in two twisted planes of crossed stays, splaying past the deck edges to ground anchors on the west bank on both sides of the approach road, ≈50–70 m beyond abutment S1",
     "cost": "497.7 tỷ VND (Wikipedia) / 1,709 tỷ VND (press, whole project)",
     "nav_clearance": {
       "height_m": 7,
@@ -3459,10 +3459,22 @@
       "cable_pattern": "semi_fan",
       "cables_per_side": 33,
       "back_stay_count": 15,
-      "back_stay_deck_m": [
-        181,
-        195
-      ],
+      "back_stay_ground": {
+        "from": [
+          250,
+          18.5,
+          4
+        ],
+        "to": [
+          270,
+          35,
+          4
+        ],
+        "plinth": {
+          "width_m": 3,
+          "height_m": 1.5
+        }
+      },
       "back_stay_order": "reversed",
       "bank_into_unit_m": [
         55,
@@ -3470,11 +3482,11 @@
       ],
       "pylon_colour": "white",
       "stay_colour": "white",
-      "back_stay_colour": "red",
+      "back_stay_colour": "orange",
       "confidence": "verified",
-      "notes": "Stayed unit 4 × 50 + 230 m (S1–S6), pylon at S5 (VECC general elevation, DCCD, ITST). Pylon 145 m above sea level, 134 m above an ≈11 m deck, leaning 12° west (tip ≈28.5 m behind the base). 33 main stays in one central plane (mast 48–126 m, deck 17–219 m east of S5); 30 back stays = 2 planes × 15 (mast 68–126 m) converging on the last ≈15 m of deck at abutment S1, 181–195 m behind the pylon (VECC drawing). S5 pier ≈15 m along the bridge (oval in reality, drawn as a 15 × 12 m block) and rounded pile cap at the waterline, measured off photos. Back stays use G11 (back_stay_count 15, back_stay_deck_m 181–195). Round 16: back stays crossed (G20 back_stay_order reversed), anchorage on the west bank (G21 bank_into_unit_m [55, 0]; shoreline ≈55 m from S1 per OSM, so S1, S2 and the anchorage stand on land and S3–S5 in the river); evidence: user deck-level photo, Commons c1/c3/c6, ITST ('30 dây nhịp dẫn neo từ trụ tháp xuống dầm chính và mố'). Main stays stay nested (normal). Colour: white mast; white main-span stays, red back-stays; purple night lighting. Round 7: rebuilt from the VECC general elevation and Commons photos.",
+      "notes": "Stayed unit 4 × 50 + 230 m (S1–S6), pylon at S5 (VECC general elevation, DCCD, ITST). Pylon 145 m above sea level, 134 m above an ≈11 m deck, leaning 12° west (tip ≈28.5 m behind the base). 33 main stays in one central plane (mast 48–126 m, deck 17–219 m east of S5); 30 back stays = 2 planes × 15 (mast 68–126 m) to ground anchors on the west bank 250–270 m behind the pylon (round 17; the round-7 deck anchorage 181–195 m behind the pylon is superseded). S5 pier ≈15 m along the bridge (oval in reality, drawn as a 15 × 12 m block) and rounded pile cap at the waterline, measured off photos. Back stays use G11 back_stay_count 15. Round 16: back stays crossed (G20 back_stay_order reversed), anchorage on the west bank (G21 bank_into_unit_m [55, 0]; shoreline ≈55 m from S1 per OSM, so S1, S2 and the anchorage stand on land and S3–S5 in the river); evidence: user deck-level photo, Commons c1/c3/c6, ITST ('30 dây nhịp dẫn neo từ trụ tháp xuống dầm chính và mố'). Main stays stay nested (normal). Round 17: back stays anchor in the ground on the west bank (G22 back_stay_ground, from [250, 18.5, 4] to [270, 35, 4], 3 × 1.5 m plinths), fitted to the user's aerial photo (RMS ≈8 px; inner row end ±10–15 m along the bridge, lateral ±2 m); supersedes the round-7 deck anchorage 181–195 m read off the 640-px VECC elevation (schematic; it draws the back bundle converging at S1 at deck level, contradicted by the photos); ITST's 'mố' read as the ground anchor block (its 'dầm chính' is not borne out by the photos); stays orange (recent photos; red in 2013–14 photos). Colour: white mast; white main-span stays, orange back-stays (red in 2013–14 photos); purple night lighting. Round 7: rebuilt from the VECC general elevation and Commons photos.",
       "pylon_custom": {
-        "description": "Single straight RC blade on the deck centreline at pier S5, leaning 12° west (back, away from the 230 m span); V-section tapering from ≈11 m deep along the bridge at deck level to ≈4.5 m at the flat top (glass lantern, 134 m above deck). Rigid with the deck, seated on a wide oval pier and pile cap at the waterline. Main span: one central plane of 33 white stays anchored 48–126 m up the mast. Back side: 2 × 15 red stays from the mast faces (68–126 m) to the two deck edges, all converging on the last ≈15 m of deck at abutment S1 (≈181–195 m behind the pylon) — the twisted red 'sail'. Back stays are crossed: in each back plane the highest mast anchor goes to the deck anchor nearest the pylon and the lowest to the one at S1, so each warped plane shows a waist (string-art envelope) and a short flared fin at the deck end; the anchorage (5–19 m from S1) is on the west bank.",
+        "description": "Single straight RC blade on the deck centreline at pier S5, leaning 12° west (back, away from the 230 m span); V-section tapering from ≈11 m deep along the bridge at deck level to ≈4.5 m at the flat top (glass lantern, 134 m above deck). Rigid with the deck, seated on a wide oval pier and pile cap at the waterline. Main span: one central plane of 33 white stays anchored 48–126 m up the mast. Back stays: two planes of 15 orange stays leave the mast faces (68–126 m), splay outward past the deck edges and anchor in the ground of the west bank beside the approach road, in two diagonal rows from ≈18.5 m off the centreline ≈50 m west of abutment S1 to ≈35 m off ≈70 m west of S1 (250–270 m behind the pylon); crossed pairing (highest mast anchor ↔ inner, nearer ground anchor) gives each warped plane a waist.",
         "legs": [
           {
             "centerline": [
@@ -3549,7 +3561,8 @@
           "https://commons.wikimedia.org/wiki/File:Tran_Thi_Ly_Br%C3%BCcke.jpeg",
           "https://commons.wikimedia.org/wiki/File:Tr%E1%BA%A7n_Th%E1%BB%8B_L%C3%BD_Bridge_at_daytime.jpg",
           "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_Tr%E1%BA%A7n_Th%E1%BB%8B_L%C3%BD.jpeg (deck-level view)",
-          "user-supplied deck-level photo looking east from the west end (crossed red back stays; round 16, not redistributable)"
+          "user-supplied deck-level photo looking east from the west end (crossed red back stays; round 16, not redistributable)",
+          "user-supplied drone aerial looking east along the deck from above the west approach (orange back stays splaying past the deck edges to ground anchors on the west bank; round 17, not redistributable)"
         ]
       }
     },

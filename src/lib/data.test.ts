@@ -24,7 +24,8 @@ describe.each(files)('%s', (file) => {
       expect(g, b.id).not.toBeNull();
       expect(g!.pylons.length, b.id).toBeGreaterThan(0);
       expect(g!.cables.length, b.id).toBeGreaterThan(0);
-      for (const c of g!.cables) {
+      // G22 ground anchors (back_stay_ground) may lie beyond the unit end, on the bank
+      for (const c of g!.cables.filter((c) => !c.ground)) {
         expect(c.deck[0], b.id).toBeGreaterThanOrEqual(0);
         expect(c.deck[0], b.id).toBeLessThanOrEqual(g!.totalLength);
       }
@@ -292,7 +293,7 @@ describe.each(files)('%s', (file) => {
     }
   });
 
-  it('Trần Thị Lý (round 7): 4×50 + 230 unit, 134 m leaning blade, back stays converging on abutment S1 (G11)', () => {
+  it('Trần Thị Lý (rounds 7, 16, 17): 4×50 + 230 unit, 134 m leaning blade, crossed orange back stays anchored in the ground of the west bank (G11, G20, G22)', () => {
     const b = bridges.find((x) => x.id === 'cau-tran-thi-ly');
     if (!b?.model3d) return; // sample data
     const g = buildBridgeGeometry(b.model3d, 'completed', { navClearance: b.nav_clearance })!;
@@ -315,17 +316,27 @@ describe.each(files)('%s', (file) => {
     expect(main).toHaveLength(33);
     expect(back).toHaveLength(30);
     expect(main.every((c) => c.deck[2] === 0 && c.deck[0] > 200)).toBe(true);
-    expect(back.every((c) => Math.abs(c.deck[2]) === 17.25 && c.deck[0] >= 4.5 && c.deck[0] <= 19.5)).toBe(true);
-    // no back stay lands over S2–S4
-    expect(back.some((c) => c.deck[0] > 45)).toBe(false);
-    // round 16: crossed back stays (G20): in each back plane the deck anchor nearest the pylon gets the highest mast
-    // anchor (≈ E + 126) and the one at S1 the lowest (≈ E + 68); the main stays stay nested (G19 unset)
+    // round 17 (G22): every back stay anchors in the ground of the west bank, 50–70 m west of S1 (250–270 m behind the
+    // pylon), 4 m above water, 18.5–35 m off the centreline, outside the deck edges (±17.25); none lands on the deck
+    expect(b.model3d.back_stay_deck_m).toBeUndefined();
+    expect(b.model3d.back_stay_ground).toEqual({ from: [250, 18.5, 4], to: [270, 35, 4], plinth: { width_m: 3, height_m: 1.5 } });
+    expect(b.model3d.back_stay_colour).toBe('orange');
+    expect(g.colours.backStay).toBe('orange');
+    expect(back.every((c) => c.ground === true && c.deck[1] === 4)).toBe(true);
+    expect(back.every((c) => c.deck[0] <= -50 + 1e-9 && c.deck[0] >= -70 - 1e-9)).toBe(true);
+    expect(back.every((c) => Math.abs(c.deck[2]) >= 18.5 - 1e-9 && Math.abs(c.deck[2]) <= 35 + 1e-9)).toBe(true);
+    expect(g.anchorBlocks).toHaveLength(2);
+    expect(g.bounds.min[0]).toBeLessThanOrEqual(-70);
+    // round 16: crossed back stays (G20): in each back plane the ground anchor nearest the pylon (inner row end) gets
+    // the highest mast anchor (≈ E + 126) and the farthest one the lowest (≈ E + 68); the main stays stay nested
     expect(b.model3d.back_stay_order).toBe('reversed');
     expect(b.model3d.stay_order).toBeUndefined();
     const E = g.deckY(200);
-    for (const z of [-17.25, 17.25]) {
-      const plane = back.filter((c) => c.deck[2] === z).sort((u, v) => v.deck[0] - u.deck[0]); // nearest the pylon first
+    for (const sg of [-1, 1]) {
+      const plane = back.filter((c) => Math.sign(c.deck[2]) === sg).sort((u, v) => v.deck[0] - u.deck[0]); // nearest the pylon first
       expect(plane).toHaveLength(15);
+      expect(Math.abs(plane[0].deck[2])).toBeCloseTo(18.5, 6);
+      expect(Math.abs(plane[14].deck[2])).toBeCloseTo(35, 6);
       expect(plane[0].top[1] - E).toBeCloseTo(126, 0);
       expect(plane[14].top[1] - E).toBeCloseTo(68, 0);
       for (let i = 1; i < 15; i++) expect(plane[i].top[1]).toBeLessThan(plane[i - 1].top[1]);
@@ -831,6 +842,8 @@ describe.each(files)('%s', (file) => {
     // G20 back_stay_order and G21 bank_into_unit_m are opt-in: only Trần Thị Lý (round 16)
     expect(bridges.filter((x) => x.model3d?.back_stay_order !== undefined).map((x) => x.id)).toEqual(['cau-tran-thi-ly']);
     expect(bridges.filter((x) => x.model3d?.bank_into_unit_m !== undefined).map((x) => x.id)).toEqual(['cau-tran-thi-ly']);
+    // G22 back_stay_ground is opt-in: only Trần Thị Lý (round 17)
+    expect(bridges.filter((x) => x.model3d?.back_stay_ground !== undefined).map((x) => x.id)).toEqual(['cau-tran-thi-ly']);
   });
 
   it('Cát Lái (round 10): TEDI "giọt nước" pylon straddling the 33.5 m deck, loop below, two separate tips, 22 semi-fan stays', () => {
@@ -1412,7 +1425,7 @@ describe.each(files)('%s', (file) => {
     const KEYS = new Set([
       'spans_m', 'pylon_shape', 'pylon_heights_m', 'pylon_height_ref', 'cable_planes', 'cable_pattern', 'cables_per_side',
       'deck_width_m', 'deck_type', 'approach_length_m', 'extradosed', 'deck_plan_radius_m', 'deck_crest_m', 'deck_elevation_m',
-      'auxiliary_piers_m', 'pylon_colour', 'stay_colour', 'back_stay_colour', 'deck_colour', 'back_stay_planes', 'back_stay_count', 'back_stay_deck_m', 'main_stay_deck_m', 'stay_order', 'back_stay_order', 'bank_into_unit_m', 'deck_closed', 'deck_section', 'deck_haunch',
+      'auxiliary_piers_m', 'pylon_colour', 'stay_colour', 'back_stay_colour', 'deck_colour', 'back_stay_planes', 'back_stay_count', 'back_stay_deck_m', 'main_stay_deck_m', 'stay_order', 'back_stay_order', 'bank_into_unit_m', 'back_stay_ground', 'deck_closed', 'deck_section', 'deck_haunch',
       'deck_depth_m', 'colour_mode', 'pylon_custom', 'confidence', 'notes',
     ]);
     for (const b of bridges) {

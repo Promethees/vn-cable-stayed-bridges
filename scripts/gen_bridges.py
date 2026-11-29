@@ -741,7 +741,7 @@ CW = "https://commons.wikimedia.org/wiki/File:"
 # Trần Thị Lý (round 7, research/model-review/brief-r7-tran-thi-ly.md): leaning blade mast (leg 0) on an oval
 # S5 pier (leg 1) and a low rounded pile cap; shared by PYLON, the shape file and REVIEW_R1.
 TTL_PYLON = {
-    "description": "Single straight RC blade on the deck centreline at pier S5, leaning 12° west (back, away from the 230 m span); V-section tapering from ≈11 m deep along the bridge at deck level to ≈4.5 m at the flat top (glass lantern, 134 m above deck). Rigid with the deck, seated on a wide oval pier and pile cap at the waterline. Main span: one central plane of 33 white stays anchored 48–126 m up the mast. Back side: 2 × 15 red stays from the mast faces (68–126 m) to the two deck edges, all converging on the last ≈15 m of deck at abutment S1 (≈181–195 m behind the pylon) — the twisted red 'sail'. Back stays are crossed: in each back plane the highest mast anchor goes to the deck anchor nearest the pylon and the lowest to the one at S1, so each warped plane shows a waist (string-art envelope) and a short flared fin at the deck end; the anchorage (5–19 m from S1) is on the west bank.",
+    "description": "Single straight RC blade on the deck centreline at pier S5, leaning 12° west (back, away from the 230 m span); V-section tapering from ≈11 m deep along the bridge at deck level to ≈4.5 m at the flat top (glass lantern, 134 m above deck). Rigid with the deck, seated on a wide oval pier and pile cap at the waterline. Main span: one central plane of 33 white stays anchored 48–126 m up the mast. Back stays: two planes of 15 orange stays leave the mast faces (68–126 m), splay outward past the deck edges and anchor in the ground of the west bank beside the approach road, in two diagonal rows from ≈18.5 m off the centreline ≈50 m west of abutment S1 to ≈35 m off ≈70 m west of S1 (250–270 m behind the pylon); crossed pairing (highest mast anchor ↔ inner, nearer ground anchor) gives each warped plane a waist.",
     "legs": [
         {"centerline": [[0.4, -2, 0], [-13.8, 65, 0], [-28.5, 134, 0]],
          "width_base_m": 6, "width_top_m": 4, "depth_base_m": 11, "depth_top_m": 4.5},
@@ -759,6 +759,7 @@ TTL_PYLON = {
         "https://commons.wikimedia.org/wiki/File:Tr%E1%BA%A7n_Th%E1%BB%8B_L%C3%BD_Bridge_at_daytime.jpg",
         "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_Tr%E1%BA%A7n_Th%E1%BB%8B_L%C3%BD.jpeg (deck-level view)",
         "user-supplied deck-level photo looking east from the west end (crossed red back stays; round 16, not redistributable)",
+        "user-supplied drone aerial looking east along the deck from above the west approach (orange back stays splaying past the deck edges to ground anchors on the west bank; round 17, not redistributable)",
     ],
 }
 PYLON = {
@@ -1043,13 +1044,15 @@ REVIEW_R1 = {
     "cau-tran-thi-ly": {"set": {"spans_m": [200, 230], "auxiliary_piers_m": [50, 100, 150], "pylon_shape": "single",
                                 "pylon_heights_m": [145], "pylon_height_ref": "total", "deck_elevation_m": 11,
                                 "deck_width_m": 34.5, "deck_type": "concrete", "cable_planes": 1, "back_stay_planes": 2,
-                                "cable_pattern": "semi_fan", "cables_per_side": 33, "back_stay_count": 15, "back_stay_deck_m": [181, 195],
+                                "cable_pattern": "semi_fan", "cables_per_side": 33, "back_stay_count": 15,
                                 "back_stay_order": "reversed", "bank_into_unit_m": [55, 0],   # round 16 (brief-r16-tran-thi-ly-stays.md): G20, G21
-                                "pylon_colour": "white", "stay_colour": "white", "back_stay_colour": "red", "confidence": "verified",
+                                # round 17 (brief-r17-tran-thi-ly-anchorage.md): G22 ground anchors on the west bank replace back_stay_deck_m
+                                "back_stay_ground": {"from": [250, 18.5, 4], "to": [270, 35, 4], "plinth": {"width_m": 3, "height_m": 1.5}},
+                                "pylon_colour": "white", "stay_colour": "white", "back_stay_colour": "orange", "confidence": "verified",
                                 "pylon_custom": TTL_PYLON},
         "nav": nav(7, 50, "navigation clearance BxH = 50 × 7 m", "https://vecc.com.vn/project/cau-nguyen-van-troi-tran-thi-ly-thanh-pho-da-nang/?lang=en"),
-        "bridge": {"pylons": "1 tháp BTCT nghiêng 12° về phía Tây, tiết diện chữ V, cao 145 m (134 m trên mặt cầu); dây văng 3 mặt phẳng: 33 dây nhịp chính (1 mặt phẳng giữa), 30 dây neo sau màu đỏ (2 mặt phẳng xoắn, dây đan chéo) neo vào đầu dầm trên bờ Tây (mố S1)",
-                   "pylons_en": "1 RC pylon leaning 12° west, V-section, 145 m (134 m above deck); three stay planes: 33 main-span stays in one central plane, 30 red back stays in two twisted planes of crossed stays, anchored at the girder end on the west bank (abutment S1)"},
+        "bridge": {"pylons": "1 tháp BTCT nghiêng 12° về phía Tây, tiết diện chữ V, cao 145 m (134 m trên mặt cầu); dây văng 3 mặt phẳng: 33 dây nhịp chính (1 mặt phẳng giữa), 30 dây neo sau màu cam (2 mặt phẳng xoắn, dây đan chéo) choãi ra ngoài mép cầu, neo xuống đất ở bờ Tây hai bên đường dẫn, cách mố S1 ≈50–70 m",
+                   "pylons_en": "1 RC pylon leaning 12° west, V-section, 145 m (134 m above deck); three stay planes: 33 main-span stays in one central plane, 30 orange back stays in two twisted planes of crossed stays, splaying past the deck edges to ground anchors on the west bank on both sides of the approach road, ≈50–70 m beyond abutment S1"},
     },  # round-7 notes live in the shape file
     "cau-kien": {"set": {"cables_per_side": 9, "deck_width_m": 16.7}, "note": "36 stay pairs = 9 per side per plane; deck 16.7 m (vi.wikipedia)."},
     "cau-ba-son": {"scale_y": 0.92, "set": {"cables_per_side": 14}, "note": "56 stay bundles = 14 per side per plane; 113 m (vi.wikipedia)."},
@@ -1105,9 +1108,10 @@ EXPECT_R1 = {
     "cau-nhat-tan": {"cables_per_side": 11, "colour_mode": "vivid", "deck_elevation_m": 30.1, "deck_crest_m": 3.4, "main_stay_deck_m": [23, 139]},  # round 15
     "cau-bai-chay": {"stay_colour": "yellow", "deck_crest_m": 8.0}, "cau-my-thuan": {"deck_crest_m": 10.5, "cables_per_side": 16, "stay_colour": "#7aa6cc"},
     "cau-bach-dang": {"stay_colour": "orange"}, "cau-rach-mieu": {"stay_colour": "orange"},
-    "cau-tran-thi-ly": {"pylon_colour": "white", "stay_colour": "white", "back_stay_colour": "red", "back_stay_planes": 2,
+    "cau-tran-thi-ly": {"pylon_colour": "white", "stay_colour": "white", "back_stay_colour": "orange", "back_stay_planes": 2,
                         "spans_m": [200, 230], "auxiliary_piers_m": [50, 100, 150], "deck_elevation_m": 11, "deck_width_m": 34.5,
-                        "cable_pattern": "semi_fan", "cables_per_side": 33, "back_stay_count": 15, "back_stay_deck_m": [181, 195],
+                        "cable_pattern": "semi_fan", "cables_per_side": 33, "back_stay_count": 15,
+                        "back_stay_ground": {"from": [250, 18.5, 4], "to": [270, 35, 4], "plinth": {"width_m": 3, "height_m": 1.5}},
                         "back_stay_order": "reversed", "bank_into_unit_m": [55, 0], "confidence": "verified"},
     "cau-cua-hoi": {"pylon_colour": "white", "stay_colour": "#d0313d", "colour_mode": "vivid", "deck_elevation_m": 26.0, "deck_crest_m": 2.6,
                     "cables_per_side": 11, "cable_pattern": "semi_fan"},
@@ -1253,7 +1257,7 @@ for b in B:
         pc = m["pylon_custom"]
         assert m["spans_m"] == [200, 230] and m["auxiliary_piers_m"] == [50, 100, 150], m
         assert m["cable_planes"] == 1 and m["back_stay_planes"] == 2 and m["cables_per_side"] == 33, m
-        assert m["back_stay_count"] == 15 and m["back_stay_deck_m"] == [181, 195] and m["deck_elevation_m"] == 11, m
+        assert m["back_stay_count"] == 15 and m["deck_elevation_m"] == 11, m
         assert pc["legs"][0]["centerline"][-1] == [-28.5, 134, 0] and pc["legs"][0]["depth_base_m"] == 11, pc
         assert [(z["leg"], z["side"], z["y_from_m"], z["y_to_m"]) for z in pc["anchor_zone"]] == [(0, "main", 48, 126), (0, "back", 68, 126)], pc
         assert pc["pile_cap"]["top_y_m"] == -10.5 and b["width_m"] == 34.5 and b["confidence"] == "verified", b["id"]
@@ -1263,6 +1267,13 @@ for b in B:
         assert m["back_stay_order"] == "reversed" and "stay_order" not in m and m["bank_into_unit_m"] == [55, 0], m
         assert "đan chéo" in b["pylons"] and "crossed" in b["pylons_en"] and "west bank" in b["pylons_en"], b
         assert "crossed" in pc["description"] and "west bank" in pc["description"] and "Round 16" in m["notes"], pc["description"]
+        # round 17 (brief-r17-tran-thi-ly-anchorage.md): back stays anchored in the ground of the west bank (G22), orange
+        assert "back_stay_deck_m" not in m and m["back_stay_colour"] == "orange", m
+        assert m["back_stay_ground"] == {"from": [250, 18.5, 4], "to": [270, 35, 4], "plinth": {"width_m": 3, "height_m": 1.5}}, m
+        assert "màu cam" in b["pylons"] and "neo xuống đất" in b["pylons"] and "màu đỏ" not in b["pylons"], b["pylons"]
+        assert "orange" in b["pylons_en"] and "ground anchors" in b["pylons_en"] and "girder end" not in b["pylons_en"], b["pylons_en"]
+        assert "anchor in the ground" in pc["description"] and "converging on the last" not in pc["description"], pc["description"]
+        assert "Round 17" in m["notes"] and "aerial" in m["notes"] and any("aerial" in r for r in pc["reference_images"]), m["notes"]
     if b["id"] == "cau-rach-mieu-2":  # round 7: H pylon with an upper strut, no aux piers, crested deck, pile cap
         pc = m["pylon_custom"]
         assert m["spans_m"] == [120, 270, 120] and "auxiliary_piers_m" not in m, m
@@ -1361,6 +1372,7 @@ for b in B:
     assert b["id"] == "cau-tu-lien" or "stay_order" not in m, (b["id"], "G19 opt-in")
     assert b["id"] == "cau-tran-thi-ly" or "back_stay_order" not in m, (b["id"], "G20 opt-in")
     assert b["id"] == "cau-tran-thi-ly" or "bank_into_unit_m" not in m, (b["id"], "G21 opt-in")
+    assert b["id"] == "cau-tran-thi-ly" or "back_stay_ground" not in m, (b["id"], "G22 opt-in")
     assert b["id"] in G15_OK or "main_stay_deck_m" not in m, (b["id"], "G15 opt-in")
     assert b["id"] == "cau-phuoc-an" or "deck_closed" not in m, (b["id"], "G16 opt-in")
     assert b["id"] in ("cau-thuan-an", "cau-cua-hoi") or "deck_haunch" not in m, (b["id"], "G17 opt-in")
