@@ -317,12 +317,12 @@ describe.each(files)('%s', (file) => {
     expect(back).toHaveLength(30);
     expect(main.every((c) => c.deck[2] === 0 && c.deck[0] > 200)).toBe(true);
     // round 17 (G22): every back stay anchors in the ground of the west bank, 50–70 m west of S1 (250–270 m behind the
-    // pylon), 4 m above water, 18.5–35 m off the centreline, outside the deck edges (±17.25); none lands on the deck
+    // pylon), 5.5 m above water (plinth tops, 1.5 m proud of the 4 m bank), 18.5–35 m off the centreline, outside the deck edges (±17.25); none lands on the deck
     expect(b.model3d.back_stay_deck_m).toBeUndefined();
-    expect(b.model3d.back_stay_ground).toEqual({ from: [250, 18.5, 4], to: [270, 35, 4], plinth: { width_m: 3, height_m: 1.5 } });
+    expect(b.model3d.back_stay_ground).toEqual({ from: [250, 18.5, 5.5], to: [270, 35, 5.5], plinth: { width_m: 3, height_m: 1.5 } });
     expect(b.model3d.back_stay_colour).toBe('orange');
     expect(g.colours.backStay).toBe('orange');
-    expect(back.every((c) => c.ground === true && c.deck[1] === 4)).toBe(true);
+    expect(back.every((c) => c.ground === true && c.deck[1] === 5.5)).toBe(true);
     expect(back.every((c) => c.deck[0] <= -50 + 1e-9 && c.deck[0] >= -70 - 1e-9)).toBe(true);
     expect(back.every((c) => Math.abs(c.deck[2]) >= 18.5 - 1e-9 && Math.abs(c.deck[2]) <= 35 + 1e-9)).toBe(true);
     expect(g.anchorBlocks).toHaveLength(2);

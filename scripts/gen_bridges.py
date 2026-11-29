@@ -1047,7 +1047,7 @@ REVIEW_R1 = {
                                 "cable_pattern": "semi_fan", "cables_per_side": 33, "back_stay_count": 15,
                                 "back_stay_order": "reversed", "bank_into_unit_m": [55, 0],   # round 16 (brief-r16-tran-thi-ly-stays.md): G20, G21
                                 # round 17 (brief-r17-tran-thi-ly-anchorage.md): G22 ground anchors on the west bank replace back_stay_deck_m
-                                "back_stay_ground": {"from": [250, 18.5, 4], "to": [270, 35, 4], "plinth": {"width_m": 3, "height_m": 1.5}},
+                                "back_stay_ground": {"from": [250, 18.5, 5.5], "to": [270, 35, 5.5], "plinth": {"width_m": 3, "height_m": 1.5}},
                                 "pylon_colour": "white", "stay_colour": "white", "back_stay_colour": "orange", "confidence": "verified",
                                 "pylon_custom": TTL_PYLON},
         "nav": nav(7, 50, "navigation clearance BxH = 50 × 7 m", "https://vecc.com.vn/project/cau-nguyen-van-troi-tran-thi-ly-thanh-pho-da-nang/?lang=en"),
@@ -1111,7 +1111,7 @@ EXPECT_R1 = {
     "cau-tran-thi-ly": {"pylon_colour": "white", "stay_colour": "white", "back_stay_colour": "orange", "back_stay_planes": 2,
                         "spans_m": [200, 230], "auxiliary_piers_m": [50, 100, 150], "deck_elevation_m": 11, "deck_width_m": 34.5,
                         "cable_pattern": "semi_fan", "cables_per_side": 33, "back_stay_count": 15,
-                        "back_stay_ground": {"from": [250, 18.5, 4], "to": [270, 35, 4], "plinth": {"width_m": 3, "height_m": 1.5}},
+                        "back_stay_ground": {"from": [250, 18.5, 5.5], "to": [270, 35, 5.5], "plinth": {"width_m": 3, "height_m": 1.5}},
                         "back_stay_order": "reversed", "bank_into_unit_m": [55, 0], "confidence": "verified"},
     "cau-cua-hoi": {"pylon_colour": "white", "stay_colour": "#d0313d", "colour_mode": "vivid", "deck_elevation_m": 26.0, "deck_crest_m": 2.6,
                     "cables_per_side": 11, "cable_pattern": "semi_fan"},
@@ -1269,7 +1269,7 @@ for b in B:
         assert "crossed" in pc["description"] and "west bank" in pc["description"] and "Round 16" in m["notes"], pc["description"]
         # round 17 (brief-r17-tran-thi-ly-anchorage.md): back stays anchored in the ground of the west bank (G22), orange
         assert "back_stay_deck_m" not in m and m["back_stay_colour"] == "orange", m
-        assert m["back_stay_ground"] == {"from": [250, 18.5, 4], "to": [270, 35, 4], "plinth": {"width_m": 3, "height_m": 1.5}}, m
+        assert m["back_stay_ground"] == {"from": [250, 18.5, 5.5], "to": [270, 35, 5.5], "plinth": {"width_m": 3, "height_m": 1.5}}, m
         assert "màu cam" in b["pylons"] and "neo xuống đất" in b["pylons"] and "màu đỏ" not in b["pylons"], b["pylons"]
         assert "orange" in b["pylons_en"] and "ground anchors" in b["pylons_en"] and "girder end" not in b["pylons_en"], b["pylons_en"]
         assert "anchor in the ground" in pc["description"] and "converging on the last" not in pc["description"], pc["description"]

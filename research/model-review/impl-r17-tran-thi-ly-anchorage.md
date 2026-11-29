@@ -133,3 +133,32 @@ Frames are in `scratchpad/views-ttl17-impl/`.
 2. **Description.** The brief said to replace "the round-16 sentence". I also replaced the round-7 "Back side: … converging on S1 … 'sail'" sentence, because it described the superseded deck anchorage. The round-7 sentence in `notes` is rewritten to point to the ground anchorage, not deleted.
 3. **New geometry fields.** `Cable.ground?: true` and `BridgeGeometry.anchorBlocks?: Box[]` are both optional and present only when used, so the output of every other bridge is unchanged. The data test's "cables inside the deck" loop skips `ground` cables.
 4. **Plinth length.** The plinth runs exactly from anchor to anchor, so the end anchors sit on its end faces. It has no overhang.
+
+## Round 17b: raised plinths (feedback-r17-tran-thi-ly-anchorage-1.md)
+
+The engine meaning is unchanged: the anchor is the top of the plinth.
+
+**Data.** `back_stay_ground` is now `{from [250, 18.5, 5.5], to [270, 35, 5.5], plinth 3 × 1.5}`. This is set in every synced copy:
+- the shape file and its round-17 note;
+- the REVIEW_R1 and EXPECT_R1 entries;
+- the round-17 generator assert;
+- the `data.test.ts` Trần Thị Lý test (anchors at y 5.5);
+- the examples in `types.ts` and `data-schema.md`.
+
+The plinths now occupy y 4.0–5.5 and stand 1.5 m proud of the 4 m bank. After regenerating, only `cau-tran-thi-ly` changes in `data/bridges.json`: the two y values and the notes.
+
+**Engine guard.** For anchors beyond the unit end on a row with a plinth, the engine now also warns `back_stay_ground plinth below bank top` when `y − plinth.height_m < bankH − 0.01`. The old `back_stay_ground below bank top` warning (y < bankH) is kept. Both warnings are documented in `design-3d.md` and `data-schema.md`.
+
+**New test.** All three expected cases pass:
+- y 5.5 with a plinth: no warnings.
+- y 4 with a plinth: only the new warning.
+- y 2 with a plinth: both warnings.
+
+The existing y 2 test without a plinth still gives only the old warning.
+
+**Checks.** typecheck, lint, test (175) and build pass, and the generator runs clean.
+
+**Renders.** From my own server on :5921, now stopped, into `scratchpad/views-ttl17-impl2/`:
+- **Close-up** (`--eye -40,25,-60 --look -60,4,-25 --fov 50`): both plinths read as raised concrete strips, ≈1.5 m above the bank, with lit tops and shaded sides.
+- **A, aerial:** unchanged.
+- **B, deck-level:** unchanged, except that the near plinth faces now show as dark strips at the bottom left and right of the frame.

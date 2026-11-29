@@ -28,12 +28,12 @@
    "from": [
     250,
     18.5,
-    4
+    5.5
    ],
    "to": [
     270,
     35,
-    4
+    5.5
    ],
    "plinth": {
     "width_m": 3,
@@ -49,7 +49,7 @@
   "stay_colour": "white",
   "back_stay_colour": "orange",
   "confidence": "verified",
-  "notes": "Stayed unit 4 × 50 + 230 m (S1–S6), pylon at S5 (VECC general elevation, DCCD, ITST). Pylon 145 m above sea level, 134 m above an ≈11 m deck, leaning 12° west (tip ≈28.5 m behind the base). 33 main stays in one central plane (mast 48–126 m, deck 17–219 m east of S5); 30 back stays = 2 planes × 15 (mast 68–126 m) to ground anchors on the west bank 250–270 m behind the pylon (round 17; the round-7 deck anchorage 181–195 m behind the pylon is superseded). S5 pier ≈15 m along the bridge (oval in reality, drawn as a 15 × 12 m block) and rounded pile cap at the waterline, measured off photos. Back stays use G11 back_stay_count 15. Round 16: back stays crossed (G20 back_stay_order reversed), anchorage on the west bank (G21 bank_into_unit_m [55, 0]; shoreline ≈55 m from S1 per OSM, so S1, S2 and the anchorage stand on land and S3–S5 in the river); evidence: user deck-level photo, Commons c1/c3/c6, ITST ('30 dây nhịp dẫn neo từ trụ tháp xuống dầm chính và mố'). Main stays stay nested (normal). Round 17: back stays anchor in the ground on the west bank (G22 back_stay_ground, from [250, 18.5, 4] to [270, 35, 4], 3 × 1.5 m plinths), fitted to the user's aerial photo (RMS ≈8 px; inner row end ±10–15 m along the bridge, lateral ±2 m); supersedes the round-7 deck anchorage 181–195 m read off the 640-px VECC elevation (schematic; it draws the back bundle converging at S1 at deck level, contradicted by the photos); ITST's 'mố' read as the ground anchor block (its 'dầm chính' is not borne out by the photos); stays orange (recent photos; red in 2013–14 photos).",
+  "notes": "Stayed unit 4 × 50 + 230 m (S1–S6), pylon at S5 (VECC general elevation, DCCD, ITST). Pylon 145 m above sea level, 134 m above an ≈11 m deck, leaning 12° west (tip ≈28.5 m behind the base). 33 main stays in one central plane (mast 48–126 m, deck 17–219 m east of S5); 30 back stays = 2 planes × 15 (mast 68–126 m) to ground anchors on the west bank 250–270 m behind the pylon (round 17; the round-7 deck anchorage 181–195 m behind the pylon is superseded). S5 pier ≈15 m along the bridge (oval in reality, drawn as a 15 × 12 m block) and rounded pile cap at the waterline, measured off photos. Back stays use G11 back_stay_count 15. Round 16: back stays crossed (G20 back_stay_order reversed), anchorage on the west bank (G21 bank_into_unit_m [55, 0]; shoreline ≈55 m from S1 per OSM, so S1, S2 and the anchorage stand on land and S3–S5 in the river); evidence: user deck-level photo, Commons c1/c3/c6, ITST ('30 dây nhịp dẫn neo từ trụ tháp xuống dầm chính và mố'). Main stays stay nested (normal). Round 17: back stays anchor in the ground on the west bank (G22 back_stay_ground, from [250, 18.5, 5.5] to [270, 35, 5.5]: anchors on the tops of 3 × 1.5 m plinths standing 1.5 m proud of the 4 m bank), fitted to the user's aerial photo (RMS ≈8 px; inner row end ±10–15 m along the bridge, lateral ±2 m); supersedes the round-7 deck anchorage 181–195 m read off the 640-px VECC elevation (schematic; it draws the back bundle converging at S1 at deck level, contradicted by the photos); ITST's 'mố' read as the ground anchor block (its 'dầm chính' is not borne out by the photos); stays orange (recent photos; red in 2013–14 photos).",
   "pylon_custom": {
    "description": "Single straight RC blade on the deck centreline at pier S5, leaning 12° west (back, away from the 230 m span); V-section tapering from ≈11 m deep along the bridge at deck level to ≈4.5 m at the flat top (glass lantern, 134 m above deck). Rigid with the deck, seated on a wide oval pier and pile cap at the waterline. Main span: one central plane of 33 white stays anchored 48–126 m up the mast. Back stays: two planes of 15 orange stays leave the mast faces (68–126 m), splay outward past the deck edges and anchor in the ground of the west bank beside the approach road, in two diagonal rows from ≈18.5 m off the centreline ≈50 m west of abutment S1 to ≈35 m off ≈70 m west of S1 (250–270 m behind the pylon); crossed pairing (highest mast anchor ↔ inner, nearer ground anchor) gives each warped plane a waist.",
    "legs": [

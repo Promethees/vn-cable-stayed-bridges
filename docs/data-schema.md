@@ -109,10 +109,12 @@ interface Model3D {
                                  //   anchors on the bank); z >= 0: lateral offset, mirrored per back plane (plane 0 → −z,
                                  //   plane 1 → +z; one back plane: z as given); y >= 0: height above water
     plinth?: { width_m: number; height_m: number }; // optional concrete plinth per plane along the anchor row, top at y
+                                 //   (the anchor is the plinth top; warning "back_stay_ground plinth below bank top" when
+                                 //   y − height_m is below the 4 m bank top for anchors beyond the unit end)
   };                             //   back_stay_count / back_stay_planes / back_stay_order apply unchanged. Wins over
                                  //   back_stay_deck_m (warning "back_stay_deck_m ignored (back_stay_ground)"); harp:
                                  //   ignored (warning). Anchors beyond the unit end below the 4 m bank top: warning
-                                 //   "back_stay_ground below bank top". Trần Thị Lý: from [250, 18.5, 4] to [270, 35, 4],
+                                 //   "back_stay_ground below bank top". Trần Thị Lý: from [250, 18.5, 5.5] to [270, 35, 5.5],
                                  //   plinth 3 × 1.5 m (two diagonal rows on the west bank beside the approach road)
   deck_closed?: boolean;         // G16: deck is continuous (all closures done) although the bridge is not open. With status
                                  //   under_construction the full deck is drawn with no form travellers; the status is unchanged

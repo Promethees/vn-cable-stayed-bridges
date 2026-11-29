@@ -810,8 +810,11 @@ export function buildBridgeGeometry(
   if (m.approach_length_m === undefined) derived.push('approach length');
   const bankH = 4;
   // G22: an anchor beyond the unit end sits on the bank box (top at bankH); no auto-fix
-  if (cablesStation.some((c) => c.ground && (c.deck[0] < 0 || c.deck[0] > totalLength) && c.deck[1] < bankH))
-    warnings.push('back_stay_ground below bank top');
+  const beyondEnd = cablesStation.filter((c) => c.ground && (c.deck[0] < 0 || c.deck[0] > totalLength));
+  if (beyondEnd.some((c) => c.deck[1] < bankH)) warnings.push('back_stay_ground below bank top');
+  // the anchor is the plinth top: a plinth reaching below the bank top is (partly) buried in it
+  const plinthH = ground?.plinth?.height_m;
+  if (plinthH !== undefined && beyondEnd.some((c) => c.deck[1] - plinthH < bankH - 0.01)) warnings.push('back_stay_ground plinth below bank top');
   const bankL = A + 80;
 
   // navigation clearance envelope under the main span(s), centred on the widest main span

@@ -1607,6 +1607,18 @@ describe('back stays anchored in the ground (G22)', () => {
     const g = build({ ...ttl, back_stay_ground: { from: [250, 18.5, 2], to: [270, 35, 2] } });
     expect(g.warnings).toContain('back_stay_ground below bank top');
     expect(build(ttl).warnings).not.toContain('back_stay_ground below bank top');
+    expect(g.warnings).not.toContain('back_stay_ground plinth below bank top'); // no plinth
+  });
+
+  it('warns when a plinth beyond the unit end reaches below the bank top (anchor = plinth top)', () => {
+    const plinth = { width_m: 3, height_m: 1.5 };
+    const proud = build({ ...ttl, back_stay_ground: { from: [250, 18.5, 5.5], to: [270, 35, 5.5], plinth } });
+    expect(proud.warnings).toEqual([]);
+    const buried = build({ ...ttl, back_stay_ground: { ...ground, plinth } });
+    expect(buried.warnings).toEqual(['back_stay_ground plinth below bank top']);
+    const low = build({ ...ttl, back_stay_ground: { from: [250, 18.5, 2], to: [270, 35, 2], plinth } });
+    expect(low.warnings).toContain('back_stay_ground below bank top');
+    expect(low.warnings).toContain('back_stay_ground plinth below bank top');
   });
 
   it('unset is identical to before', () => {
