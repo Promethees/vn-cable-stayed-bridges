@@ -2120,11 +2120,12 @@
     "main_span_m": 300,
     "total_length_m": 3700,
     "width_m": 33.2,
-    "lanes": 6,
+    "lanes": 8,
     "cable_stayed_spans": 4,
     "span_arrangement": "150 + 4 × 300 + 150 m",
-    "pylons": "5 tháp hình vòm nhọn (chữ A cong), chân kim cương, cao ≈110 m",
-    "pylons_en": "5 pointed-arch (curved A) pylons with diamond feet, ≈110 m",
+    "pylons": "5 tháp bê tông chữ A (hình thoi): chân dưới tách đôi, choãi ra từ mặt sông tới gối ngay dưới dầm (dầm ngang đỡ dầm chủ), chân trên nghiêng 14° vào trong, gặp nhau thành vòm nhọn ở ≈64 m trên mặt cầu, đỉnh có khấc chữ V; hộp neo thép sơn đỏ ở đầu tháp; cao 111,26 m từ đỉnh móng (đỉnh tháp +108,3 m), ≈75 m trên mặt cầu; 220 dây văng, 11 dây mỗi bên mỗi mặt phẳng",
+    "pylons_en": "5 reinforced-concrete A / diamond pylons: separate lower legs splay out from the river to a knee just under the deck (a cross-beam carries the girder), upper legs lean in at 14° to a gothic arch ≈64 m above the deck under a notched head; red steel anchor boxes in the top; 111.26 m from the foundation top (tip +108.3 m), ≈75 m above the deck; 220 stays, 11 per side per plane",
+    "investor": "PMU 85 (Bộ GTVT); design Chodai – Nippon Engineering Consultants – TEDI; main bridge IHI Infrastructure Systems – Sumitomo Mitsui Construction JV (JICA ODA)",
     "cost": "≈13,600 tỷ VND",
     "model3d": {
       "spans_m": [
@@ -2135,129 +2136,349 @@
         300,
         150
       ],
-      "pylon_shape": "A",
+      "pylon_shape": "diamond",
       "pylon_heights_m": [
-        111,
-        111,
-        111,
-        111,
-        111
+        108.3,
+        108.3,
+        108.3,
+        108.3,
+        108.3
       ],
       "pylon_height_ref": "total",
+      "deck_elevation_m": 30.1,
+      "deck_crest_m": 3.4,
+      "deck_depth_m": 3.0,
       "cable_planes": 2,
-      "cable_pattern": "fan",
+      "cable_pattern": "semi_fan",
+      "cables_per_side": 11,
+      "main_stay_deck_m": [
+        23,
+        139
+      ],
+      "back_stay_deck_m": [
+        23,
+        143
+      ],
       "deck_width_m": 33.2,
       "deck_type": "composite",
+      "pylon_colour": "#d9d6cf",
+      "stay_colour": "#7f93a8",
+      "colour_mode": "vivid",
       "confidence": "estimated",
+      "notes": "r15: Six-span continuous composite cable-stayed bridge, 150 + 4 × 300 + 150 = 1,500 m, five pylons P12–P16, no auxiliary piers (JSCE / Chodai–NEC–IHI–SMCC general drawing). Girder: two steel I edge girders 3 m deep + precast RC deck slab, 33.2 m between the stay planes, 35.6 m over the fairings. Profile: 0.5 % grades falling both ways from P14 (drawing), drawn as a 3.4 m crest over the unit (measured on the drawing). Pylons: reinforced-concrete A / diamond pylons, 111.26 m from the foundation top (−3.00) to the tip (+108.26 for P14, 'maximum pylon height 111 m'); the lower legs splay out at ≈20° to a knee ≈4 m under the deck (+29.4), the upper legs lean in at 14° and join in a gothic arch at ≈+97 (≈64 m above the deck) under a notched head; the deck crosses inside the knees on a cross-beam with an arched soffit. Drawn with the water at datum 0 (low water +2.33, design high water +13.67): deck 30.1 m at the unit ends, 33.5 m at P14; tips 106.1 (P12/P16), 107.7 (P13/P15), 108.3 m (P14); 74.8 m of pylon above the deck. Steel-pipe sheet-pile well foundations 48.7 × 16.9 m with their top at −3.00, below low water (not drawn). Stays: new-PWS, 220 = 11 per side per plane, two planes, steel anchor boxes in the upper legs ≈49–69 m above the deck (red panels on the leg faces), deck anchors ≈23–139 m (main) and 23–143 m (end spans) from the pylon at ≈12 m spacing. Colours: light-grey concrete, red anchor-box panels, light blue-grey stays, red girder fairings (not drawn); colour-changing night lighting (Philips/Signify LED, 2017) not modelled. Geometry measured on the JSCE pylon drawing and Commons photos (brief-r15-nhat-tan.md). A / diamond pylons (lower legs splayed out from the river to a knee under the deck, upper legs to a gothic arch with a notched head) with red anchor-box panels; 220 blue-grey stays (11 per side per plane); 0.5 % grades both ways from P14.",
       "pylon_custom": {
-        "description": "Pointed arch above the deck: two slightly curved legs straddle the 33 m deck and meet in a sharp apex, with no cross-beam above the deck. Below the deck the legs converge again into a single pier (diamond overall). Stays fan from the upper third of each leg to the deck edges. Pylons are lit at night in changing colours.",
+        "description": "A / diamond pylon (Nhật Tân): two lower legs rise from the river at ≈±11 m and splay out (≈20°) to a knee just under the deck at ≈±22 m, where a cross-beam with an arched soffit carries the girder; the upper legs lean in at 14° outside the deck edges and join in a gothic arch ≈64 m above the deck, under a short notched head. Steel anchor boxes in the top ≈30 m of each upper leg show as red panels on the leg faces; stays in two vertical planes at the deck edges.",
         "legs": [
           {
             "centerline": [
               [
                 0,
-                -25,
-                -3
+                -31.6,
+                -11.25
               ],
               [
                 0,
-                -10,
-                -12
+                -18.3,
+                -16.4
               ],
               [
                 0,
-                0,
-                -18.5
-              ],
-              [
-                0,
-                30,
-                -14
-              ],
-              [
-                0,
-                60,
-                -6
-              ],
-              [
-                0,
-                80,
-                0
+                -3.68,
+                -21.9
               ]
             ],
-            "width_base_m": 4.0,
-            "width_top_m": 2.5
+            "width_base_m": 11.4,
+            "width_top_m": 6.5,
+            "depth_base_m": 8.2,
+            "depth_top_m": 8.2
           },
           {
             "centerline": [
               [
                 0,
-                -25,
-                3
+                -31.6,
+                11.25
               ],
               [
                 0,
-                -10,
-                12
+                -18.3,
+                16.4
               ],
               [
                 0,
-                0,
-                18.5
-              ],
-              [
-                0,
-                30,
-                14
-              ],
-              [
-                0,
-                60,
-                6
-              ],
-              [
-                0,
-                80,
-                0
+                -3.68,
+                21.9
               ]
             ],
-            "width_base_m": 4.0,
-            "width_top_m": 2.5
+            "width_base_m": 11.4,
+            "width_top_m": 6.5,
+            "depth_base_m": 8.2,
+            "depth_top_m": 8.2
+          },
+          {
+            "centerline": [
+              [
+                0,
+                -3.68,
+                -21.9
+              ],
+              [
+                0,
+                0,
+                -21.02
+              ],
+              [
+                0,
+                35,
+                -12.66
+              ],
+              [
+                0,
+                74.76,
+                -3.15
+              ]
+            ],
+            "width_base_m": 6.2,
+            "width_top_m": 4.0,
+            "depth_base_m": 8.2,
+            "depth_top_m": 5.7
+          },
+          {
+            "centerline": [
+              [
+                0,
+                -3.68,
+                21.9
+              ],
+              [
+                0,
+                0,
+                21.02
+              ],
+              [
+                0,
+                35,
+                12.66
+              ],
+              [
+                0,
+                74.76,
+                3.15
+              ]
+            ],
+            "width_base_m": 6.2,
+            "width_top_m": 4.0,
+            "depth_base_m": 8.2,
+            "depth_top_m": 5.7
           }
         ],
-        "crossbeams_y_m": [
-          -2
+        "panels": [
+          {
+            "top": [
+              [
+                -19.5,
+                -4.2
+              ],
+              [
+                19.5,
+                -4.2
+              ]
+            ],
+            "bottom": [
+              [
+                -19.5,
+                -9.8
+              ],
+              [
+                -13,
+                -8.4
+              ],
+              [
+                0,
+                -7.9
+              ],
+              [
+                13,
+                -8.4
+              ],
+              [
+                19.5,
+                -9.8
+              ]
+            ],
+            "depth_m": 7.0
+          },
+          {
+            "top": [
+              [
+                -5.2,
+                58.5
+              ],
+              [
+                -4.0,
+                65.5
+              ],
+              [
+                -2.6,
+                71.0
+              ],
+              [
+                -1.2,
+                73.6
+              ],
+              [
+                0,
+                73.0
+              ],
+              [
+                1.2,
+                73.6
+              ],
+              [
+                2.6,
+                71.0
+              ],
+              [
+                4.0,
+                65.5
+              ],
+              [
+                5.2,
+                58.5
+              ]
+            ],
+            "bottom": [
+              [
+                -5.2,
+                58.5
+              ],
+              [
+                -3.6,
+                61.8
+              ],
+              [
+                -1.9,
+                63.6
+              ],
+              [
+                0,
+                64.2
+              ],
+              [
+                1.9,
+                63.6
+              ],
+              [
+                3.6,
+                61.8
+              ],
+              [
+                5.2,
+                58.5
+              ]
+            ],
+            "depth_m": 5.6
+          }
+        ],
+        "struts": [
+          {
+            "a": [
+              3.0,
+              41.7,
+              -11.05
+            ],
+            "b": [
+              2.6,
+              71.5,
+              -3.93
+            ],
+            "width": 1.8,
+            "colour": "#b3262d"
+          },
+          {
+            "a": [
+              -3.0,
+              41.7,
+              -11.05
+            ],
+            "b": [
+              -2.6,
+              71.5,
+              -3.93
+            ],
+            "width": 1.8,
+            "colour": "#b3262d"
+          },
+          {
+            "a": [
+              3.0,
+              41.7,
+              11.05
+            ],
+            "b": [
+              2.6,
+              71.5,
+              3.93
+            ],
+            "width": 1.8,
+            "colour": "#b3262d"
+          },
+          {
+            "a": [
+              -3.0,
+              41.7,
+              11.05
+            ],
+            "b": [
+              -2.6,
+              71.5,
+              3.93
+            ],
+            "width": 1.8,
+            "colour": "#b3262d"
+          }
         ],
         "anchor_zone": [
           {
-            "y_from_m": 45,
-            "y_to_m": 78,
-            "leg": 0
+            "y_from_m": 48.8,
+            "y_to_m": 69.4,
+            "leg": 2
           },
           {
-            "y_from_m": 45,
-            "y_to_m": 78,
-            "leg": 1
+            "y_from_m": 48.8,
+            "y_to_m": 69.4,
+            "leg": 3
           }
         ],
         "mirror_for_other_pylons": true,
         "reference_images": [
-          "https://commons.wikimedia.org/wiki/File:4am_view_of_Nhat_Tan_Bridge_in_Hanoi.jpg",
-          "https://commons.wikimedia.org/wiki/File:Nhat_Tan_Bridge_at_night_2016.jpg"
+          "https://www.jsce.or.jp/committee/concrete/e/newsletter/newsletter43/Newsletter43_files/Tanaka%20award/1.pdf",
+          "https://commons.wikimedia.org/wiki/File:Nhat_Tan_Bridge,_Hanoi,_Vietnam_(27100945420).jpg",
+          "https://commons.wikimedia.org/wiki/File:Cau_Nhat_Tan,_Ha_Noi,_VN_14.jpg",
+          "https://commons.wikimedia.org/wiki/File:4am_view_of_Nhat_Tan_Bridge_in_Hanoi.jpg"
         ]
-      },
-      "notes": "Diamond foot seen in the 4am Commons view (legs converge below deck into one pier). Image 'Cau Nhat Tan, Ha Noi, VN 02' shows only the roadway; suggest replacing it. Colour: grey concrete; colour-changing night lighting on the pylons. Review r1: 220 stays / 5 pylons = 11 per side per plane (JSCE); max pylon 111 m.",
-      "cables_per_side": 11,
-      "pylon_colour": "grey"
+      }
     },
     "lat": 21.0928,
     "lng": 105.8207,
     "images": [
       {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Nhat_Tan_Bridge%2C_Hanoi%2C_Vietnam_%2827100945420%29.jpg/1280px-Nhat_Tan_Bridge%2C_Hanoi%2C_Vietnam_%2827100945420%29.jpg",
+        "credit": "cloud.shepherd",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nhat_Tan_Bridge,_Hanoi,_Vietnam_(27100945420).jpg"
+      },
+      {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/4am_view_of_Nhat_Tan_Bridge_in_Hanoi.jpg/1280px-4am_view_of_Nhat_Tan_Bridge_in_Hanoi.jpg",
         "credit": "cloud.shepherd",
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:4am_view_of_Nhat_Tan_Bridge_in_Hanoi.jpg"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Cau_Nhat_Tan%2C_Ha_Noi%2C_VN_14.jpg/1280px-Cau_Nhat_Tan%2C_Ha_Noi%2C_VN_14.jpg",
+        "credit": "Ltn12345",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Cau_Nhat_Tan,_Ha_Noi,_VN_14.jpg"
       },
       {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Nhat_Tan_Bridge_at_night_2016.jpg/1280px-Nhat_Tan_Bridge_at_night_2016.jpg",
@@ -2274,10 +2495,12 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/Nhật_Tân_Bridge",
-      "https://en.wikipedia.org/wiki/List_of_bridges_in_Vietnam"
+      "https://en.wikipedia.org/wiki/List_of_bridges_in_Vietnam",
+      "https://www.jsce.or.jp/committee/concrete/e/newsletter/newsletter43/Newsletter43_files/Tanaka%20award/1.pdf",
+      "https://vi.wikipedia.org/wiki/Cầu_Nhật_Tân"
     ],
     "confidence": "verified",
-    "notes": "Multi-span cable-stayed bridge: four 300 m main spans. Opened 4/1/2015."
+    "notes": "Six-span continuous composite cable-stayed bridge (two steel I-girders + precast RC slab), 150 + 4 × 300 + 150 = 1,500 m, five A / diamond RC pylons, max 111 m from the foundation top (tip +108.3 m), 220 new-PWS stays, steel-pipe sheet-pile well foundations (first in Viet Nam). Deck 33.2 m between the stay planes, 35.6 m over the fairings; 8 lanes (6 motor + 2 motorbike, vi.wikipedia). Owner PMU 85; design Chodai / NEC / TEDI; built by IHI–SMCC JV, 10/2009–12/2014; opened 4/1/2015. vi.wikipedia's 'prestressed-concrete balanced-cantilever' is the 2009 concept, not the built girder. Navigation: two channels ≈80 m wide × 10 m high above the design navigation water (MNTT +13.41 m) in P12–P13 and P15–P16 are reported in a copy of the detailed-design report, but that source could not be verified, so no clearance is drawn."
   },
   {
     "id": "cau-phuoc-khanh",

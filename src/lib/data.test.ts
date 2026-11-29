@@ -527,7 +527,7 @@ describe.each(files)('%s', (file) => {
     expect(m.colour_mode).toBe('vivid');
     expect(g.colours.vivid).toBe(true);
     // G14 is opt-in: only the listed bridges are vivid (the others render byte-identically)
-    expect(bridges.filter((x) => x.model3d?.colour_mode === 'vivid').map((x) => x.id).sort()).toEqual(['cau-cua-hoi', 'cau-dai-ngai-1', 'cau-my-thuan-2', 'cau-ngoc-hoi', 'cau-vam-cong']);
+    expect(bridges.filter((x) => x.model3d?.colour_mode === 'vivid').map((x) => x.id).sort()).toEqual(['cau-cua-hoi', 'cau-dai-ngai-1', 'cau-my-thuan-2', 'cau-ngoc-hoi', 'cau-nhat-tan', 'cau-vam-cong']);
     for (const p of g.pylons) {
       const deck = g.deckY(p.x);
       // ≈27.4 m deck at the pylons, tips 98.5 m above it, label 126 m
@@ -807,7 +807,7 @@ describe.each(files)('%s', (file) => {
     expect(Math.min(...mainXs.filter((x) => x > 262.5)) - Math.max(...mainXs.filter((x) => x < 262.5))).toBeCloseTo(40, 6);
     // G15/G16 are opt-in: G16 deck_closed only Phước An; G15 main_stay_deck_m Phước An, Cát Lái and Thuận An (r10)
     expect(bridges.filter((x) => x.model3d?.deck_closed).map((x) => x.id)).toEqual(['cau-phuoc-an']);
-    expect(bridges.filter((x) => x.model3d?.main_stay_deck_m).map((x) => x.id).sort()).toEqual(['cau-cao-lanh', 'cau-cat-lai', 'cau-cua-hoi', 'cau-my-thuan-2', 'cau-phuoc-an', 'cau-thuan-an', 'cau-tu-lien']);
+    expect(bridges.filter((x) => x.model3d?.main_stay_deck_m).map((x) => x.id).sort()).toEqual(['cau-cao-lanh', 'cau-cat-lai', 'cau-cua-hoi', 'cau-my-thuan-2', 'cau-nhat-tan', 'cau-phuoc-an', 'cau-thuan-an', 'cau-tu-lien']);
     // G19 stay_order is opt-in: only Tứ Liên (crossed stays, round 14)
     expect(bridges.filter((x) => x.model3d?.stay_order !== undefined).map((x) => x.id)).toEqual(['cau-tu-lien']);
   });
@@ -1304,6 +1304,70 @@ describe.each(files)('%s', (file) => {
         expect(d).toBeLessThan((c.back ? 146 : 169) + 1e-6);
         expect(c.top[1] - deck).toBeGreaterThan(57 - 0.5);
         expect(c.top[1] - deck).toBeLessThan(86 + 0.5);
+      }
+    }
+  });
+
+  it('Nhật Tân (round 15): 4-leg diamond pylons (splayed lower legs, gothic-arch head), red anchor-box struts, crested deck, 220 vivid blue-grey semi-fan stays', () => {
+    const b = bridges.find((x) => x.id === 'cau-nhat-tan');
+    if (!b?.model3d?.pylon_custom || file.endsWith('.sample.json')) return;
+    const m = b.model3d;
+    const pc = m.pylon_custom!;
+    expect(m.spans_m).toEqual([150, 300, 300, 300, 300, 150]);
+    expect(m.auxiliary_piers_m).toBeUndefined();
+    expect(m.pylon_heights_m).toEqual([108.3, 108.3, 108.3, 108.3, 108.3]);
+    expect(m.pylon_height_ref).toBe('total');
+    expect(m.deck_elevation_m).toBe(30.1);
+    expect(m.deck_crest_m).toBe(3.4);
+    expect(m.deck_depth_m).toBe(3);
+    expect(m.cables_per_side).toBe(11);
+    expect(m.cable_pattern).toBe('semi_fan');
+    expect(m.main_stay_deck_m).toEqual([23, 139]);
+    expect(m.back_stay_deck_m).toEqual([23, 143]);
+    expect(m.colour_mode).toBe('vivid');
+    expect(m.pylon_colour).toBe('#d9d6cf');
+    expect(m.notes).toContain('r15:');
+    expect(b.nav_clearance).toBeUndefined();
+    expect(b.lanes).toBe(8);
+    expect(b.investor).toContain('PMU 85');
+    expect(b.pylons).toContain('hình thoi');
+    expect(b.pylons_en).toContain('gothic arch');
+    expect(b.images.some((im) => im.url.includes('VN_02') || im.source.includes('VN_02'))).toBe(false);
+    expect(b.images[0].source).toContain('27100945420');
+    expect(pc.crossbeams_y_m).toBeUndefined();
+    expect(pc.pile_cap).toBeUndefined();
+    expect(pc.panels).toHaveLength(2);
+    expect(pc.legs).toHaveLength(4);
+    expect(pc.legs.map((l) => l.centerline.at(-1))).toEqual([[0, -3.68, -21.9], [0, -3.68, 21.9], [0, 74.76, -3.15], [0, 74.76, 3.15]]);
+    expect(pc.struts).toHaveLength(4);
+    expect(pc.struts!.every((st) => st.colour === '#b3262d')).toBe(true);
+    expect(pc.anchor_zone.map((z) => [z.leg, z.y_from_m, z.y_to_m])).toEqual([[2, 48.8, 69.4], [3, 48.8, 69.4]]);
+    const g = buildBridgeGeometry(m, b.status, { navClearance: b.nav_clearance })!;
+    expect(g.warnings).toEqual([]);
+    // deck 30.1 at the unit ends, crest 3.4 at P14 (mid-unit): 31.32 / 32.96 / 33.50 at P12 / P13 / P14
+    expect(g.deckElevation).toBe(30.1);
+    expect(g.auxiliaryPiers).toEqual([]);
+    expect(g.pylons.map((p) => p.x)).toEqual([150, 450, 750, 1050, 1350]);
+    expect(g.deckY(750)).toBeCloseTo(33.5, 2);
+    expect(g.deckY(150)).toBeCloseTo(31.32, 2);
+    expect(g.cables).toHaveLength(220);
+    expect(g.colours.stay).toBe('#7f93a8');
+    expect(g.colours.vivid).toBe(true);
+    const labels = [106.08, 107.72, 108.26, 107.72, 106.08];
+    for (const p of g.pylons) {
+      const deck = g.deckY(p.x);
+      expect(p.heightAboveDeck).toBeCloseTo(74.76, 2);
+      expect(Math.abs(p.labelHeight - labels[p.index])).toBeLessThanOrEqual(0.05);
+      // 11 stays per side per plane; pylon anchors 48.8–69.4 m above the deck, deck anchors 23–139 m (main) / 23–143 m (end spans)
+      const own = g.cables.filter((c) => c.pylon === p.index);
+      expect(own).toHaveLength(44);
+      for (const c of own) {
+        expect(Math.abs(c.deck[2])).toBeGreaterThan(15);
+        const d = Math.abs(c.deck[0] - p.x);
+        expect(d).toBeGreaterThan(23 - 1e-6);
+        expect(d).toBeLessThan(143 + 1e-6);
+        expect(c.top[1] - deck).toBeGreaterThan(48.8 - 0.5);
+        expect(c.top[1] - deck).toBeLessThan(69.4 + 0.5);
       }
     }
   });
