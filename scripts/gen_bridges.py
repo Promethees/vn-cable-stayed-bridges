@@ -110,11 +110,19 @@ add(id="cau-cao-lanh", name_vi="Cầu Cao Lãnh", name_en="Cao Lãnh Bridge", st
 add(id="cau-nhat-tan", name_vi="Cầu Nhật Tân", name_en="Nhật Tân Bridge", status="completed",
     province="Hà Nội", province_former=["Hà Nội"], crosses="Sông Hồng",
     roads=["Vành đai 2 Hà Nội", "Đường Võ Nguyên Giáp"], construction_start=2009, opened=2015, main_span_m=300,
-    total_length_m=3700, width_m=33.2, lanes=6, cable_stayed_spans=4, span_arrangement="150 + 4 × 300 + 150 m",
-    pylons="5 A-shaped pylons, ≈110 m", cost="≈13,600 tỷ VND", lat=21.0928, lng=105.8207,
+    total_length_m=3700, width_m=33.2, lanes=8, cable_stayed_spans=4, span_arrangement="150 + 4 × 300 + 150 m",
+    pylons="5 tháp bê tông chữ A (hình thoi), cao 111,26 m từ đỉnh móng (đỉnh tháp +108,3 m)",
+    pylons_en="5 reinforced-concrete A / diamond pylons, 111.26 m from the foundation top (tip +108.3 m)",
+    cost="≈13,600 tỷ VND",
+    investor="PMU 85 (Bộ GTVT); design Chodai – Nippon Engineering Consultants – TEDI; main bridge IHI Infrastructure Systems – Sumitomo Mitsui Construction JV (JICA ODA)",
+    lat=21.0928, lng=105.8207,
     images=[img(U+"8/8d/4am_view_of_Nhat_Tan_Bridge_in_Hanoi.jpg", "cloud.shepherd", "CC BY 2.0", C+"4am_view_of_Nhat_Tan_Bridge_in_Hanoi.jpg")],
-    sources=[W+"Nhật_Tân_Bridge", LIST], confidence="verified",
-    notes="Multi-span cable-stayed bridge: four 300 m main spans. Opened 4/1/2015.")
+    sources=[W+"Nhật_Tân_Bridge", LIST,
+             # round 15 (brief-r15-nhat-tan.md)
+             "https://www.jsce.or.jp/committee/concrete/e/newsletter/newsletter43/Newsletter43_files/Tanaka%20award/1.pdf",   # designer/contractor paper: spans, girder, dimensioned pylon drawing
+             "https://vi.wikipedia.org/wiki/Cầu_Nhật_Tân"],   # 8 lanes (6 motor + 2 motorbike), ground-breaking 7/3/2009
+    confidence="verified",
+    notes="Six-span continuous composite cable-stayed bridge (two steel I-girders + precast RC slab), 150 + 4 × 300 + 150 = 1,500 m, five A / diamond RC pylons, max 111 m from the foundation top (tip +108.3 m), 220 new-PWS stays, steel-pipe sheet-pile well foundations (first in Viet Nam). Deck 33.2 m between the stay planes, 35.6 m over the fairings; 8 lanes (6 motor + 2 motorbike, vi.wikipedia). Owner PMU 85; design Chodai / NEC / TEDI; built by IHI–SMCC JV, 10/2009–12/2014; opened 4/1/2015. vi.wikipedia's 'prestressed-concrete balanced-cantilever' is the 2009 concept, not the built girder. Navigation: two channels ≈80 m wide × 10 m high above the design navigation water (MNTT +13.41 m) in P12–P13 and P15–P16 are reported in a copy of the detailed-design report, but that source could not be verified, so no clearance is drawn.")
 
 add(id="cau-phuoc-khanh", name_vi="Cầu Phước Khánh", name_en="Phước Khánh Bridge", status="completed",
     province="TP. Hồ Chí Minh – Đồng Nai", province_former=["TP. Hồ Chí Minh", "Đồng Nai"], crosses="Sông Lòng Tàu",
@@ -453,8 +461,9 @@ M3D = {
     notes="Fallback; see research/shapes/cau-my-thuan-2.json (round 13: A pylons, tip 125.5 m above datum, 119.5 m above the cap; deck 28.5 + crest 13.5; 128 stays)."),
  "cau-cao-lanh": m3d([150, 350, 150], "H", [120, 120], "total", 2, "semi_fan", 24.5, "concrete", conf="verified",
     notes="Spans, H-shaped 120 m towers and deck width per Wikipedia. Cable pattern (semi-fan) from photos."),
- "cau-nhat-tan": m3d([150, 300, 300, 300, 300, 150], "A", [110, 110, 110, 110, 110], "total", 2, "fan", 33.2, "composite",
-    notes="150+4×300+150 m, five A-shaped pylons ≈110 m (Wikipedia). Steel–concrete composite girder. Fan pattern from photos."),
+ # fallback only: research/shapes/cau-nhat-tan.json (pass 2) wins; kept in step with it (round 15)
+ "cau-nhat-tan": m3d([150, 300, 300, 300, 300, 150], "diamond", [108.3] * 5, "total", 2, "semi_fan", 33.2, "composite", cps=11,
+    notes="Fallback; see research/shapes/cau-nhat-tan.json (round 15: A / diamond pylons 111.26 m from the foundation top at −3.00, tip +108.26; 220 stays)."),
  "cau-phuoc-khanh": m3d([149.5, 300, 149.5], "H", [135.8, 135.8], "total", 2, "semi_fan", 21.75,
     notes="Spans 149.5+300+149.5 and pylon 135.8 m from the foundations (VEC); the press 155 m is Bình Khánh's. Geometry in research/shapes/cau-phuoc-khanh.json (round 7)."),
  "cau-rach-mieu": m3d([117, 270, 117], "inverted_Y", [110, 110], "total", 2, "fan", 12.0, "concrete",
@@ -617,8 +626,10 @@ COMMONS = {
     img("https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/C%E1%BA%A7u_Cao_L%C3%A3nh.jpg/1280px-C%E1%BA%A7u_Cao_L%C3%A3nh.jpg", "Bùi Thụy Đào Nguyên", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_Cao_L%C3%A3nh.jpg"),
  ],
  "cau-nhat-tan": [
+    # round 15: elevated oblique first (best elevation); 'VN 02' (roadway only) replaced by 'VN 14' (pylon head on the axis)
+    img("https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Nhat_Tan_Bridge%2C_Hanoi%2C_Vietnam_%2827100945420%29.jpg/1280px-Nhat_Tan_Bridge%2C_Hanoi%2C_Vietnam_%2827100945420%29.jpg", "cloud.shepherd", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Nhat_Tan_Bridge,_Hanoi,_Vietnam_(27100945420).jpg"),
     img("https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/4am_view_of_Nhat_Tan_Bridge_in_Hanoi.jpg/1280px-4am_view_of_Nhat_Tan_Bridge_in_Hanoi.jpg", "cloud.shepherd", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:4am_view_of_Nhat_Tan_Bridge_in_Hanoi.jpg"),
-    img("https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Cau_Nhat_Tan%2C_Ha_Noi%2C_VN_02.jpg/1280px-Cau_Nhat_Tan%2C_Ha_Noi%2C_VN_02.jpg", "Ltn12345", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Cau_Nhat_Tan,_Ha_Noi,_VN_02.jpg"),
+    img("https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Cau_Nhat_Tan%2C_Ha_Noi%2C_VN_14.jpg/1280px-Cau_Nhat_Tan%2C_Ha_Noi%2C_VN_14.jpg", "Ltn12345", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Cau_Nhat_Tan,_Ha_Noi,_VN_14.jpg"),
     img("https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Nhat_Tan_Bridge_at_night_2016.jpg/1280px-Nhat_Tan_Bridge_at_night_2016.jpg", "cloud.shepherd", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Nhat_Tan_Bridge_at_night_2016.jpg"),
     img("https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/C%E1%BA%A7u_Nh%E1%BA%ADt_T%C3%A2n_%C4%91ang_x%C3%A2y_d%E1%BB%B1ng.jpg/1280px-C%E1%BA%A7u_Nh%E1%BA%ADt_T%C3%A2n_%C4%91ang_x%C3%A2y_d%E1%BB%B1ng.jpg", "David Berkowitz", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_Nh%E1%BA%ADt_T%C3%A2n_%C4%91ang_x%C3%A2y_d%E1%BB%B1ng.jpg"),
  ],
@@ -745,15 +756,31 @@ PYLON = {
     "anchor_zone": [{"y_from_m": 40, "y_to_m": 96, "leg": 0}, {"y_from_m": 40, "y_to_m": 96, "leg": 1}],
     "reference_images": [CW + "Cầu_Ba_Son,_TP.HCM,_042022.jpg", CW + "ThapCauThuThiem2(Left).jpg", CW + "Ba_Son_Bridge,_Saigon_(20230705_1516).jpg", "https://wsp.com/en-ca/projects/thu-thiem-2-cable-stayed-bridge"],
  },
+ # round 15: kept in step with research/shapes/cau-nhat-tan.json (which wins); see brief-r15-nhat-tan.md
  "cau-nhat-tan": {
-    "description": "Five identical pointed-arch ('gothic A') pylons: two legs straddle the deck and curve inward to meet at a single tip, with no visible cross-beam above the deck. Fan stays run from the upper third of each leg to the deck edges.",
+    "description": "A / diamond pylon (Nhật Tân): two lower legs rise from the river at ≈±11 m and splay out (≈20°) to a knee just under the deck at ≈±22 m, where a cross-beam with an arched soffit carries the girder; the upper legs lean in at 14° outside the deck edges and join in a gothic arch ≈64 m above the deck, under a short notched head. Steel anchor boxes in the top ≈30 m of each upper leg show as red panels on the leg faces; stays in two vertical planes at the deck edges.",
     "legs": [
-        {"centerline": [[0, -12, -19], [0, 20, -17], [0, 50, -12], [0, 72, -5], [0, 82, 0]], "width_base_m": 4.5, "width_top_m": 2.5},
-        {"centerline": [[0, -12, 19], [0, 20, 17], [0, 50, 12], [0, 72, 5], [0, 82, 0]], "width_base_m": 4.5, "width_top_m": 2.5},
+        {"centerline": [[0, -31.6, -11.25], [0, -18.3, -16.4], [0, -3.68, -21.9]], "width_base_m": 11.4, "width_top_m": 6.5, "depth_base_m": 8.2, "depth_top_m": 8.2},
+        {"centerline": [[0, -31.6, 11.25], [0, -18.3, 16.4], [0, -3.68, 21.9]], "width_base_m": 11.4, "width_top_m": 6.5, "depth_base_m": 8.2, "depth_top_m": 8.2},
+        {"centerline": [[0, -3.68, -21.9], [0, 0, -21.02], [0, 35, -12.66], [0, 74.76, -3.15]], "width_base_m": 6.2, "width_top_m": 4.0, "depth_base_m": 8.2, "depth_top_m": 5.7},
+        {"centerline": [[0, -3.68, 21.9], [0, 0, 21.02], [0, 35, 12.66], [0, 74.76, 3.15]], "width_base_m": 6.2, "width_top_m": 4.0, "depth_base_m": 8.2, "depth_top_m": 5.7},
     ],
-    "anchor_zone": [{"y_from_m": 45, "y_to_m": 78, "leg": 0}, {"y_from_m": 45, "y_to_m": 78, "leg": 1}],
+    "panels": [
+        {"top": [[-19.5, -4.2], [19.5, -4.2]], "bottom": [[-19.5, -9.8], [-13, -8.4], [0, -7.9], [13, -8.4], [19.5, -9.8]], "depth_m": 7.0},
+        {"top": [[-5.2, 58.5], [-4.0, 65.5], [-2.6, 71.0], [-1.2, 73.6], [0, 73.0], [1.2, 73.6], [2.6, 71.0], [4.0, 65.5], [5.2, 58.5]],
+         "bottom": [[-5.2, 58.5], [-3.6, 61.8], [-1.9, 63.6], [0, 64.2], [1.9, 63.6], [3.6, 61.8], [5.2, 58.5]], "depth_m": 5.6},
+    ],
+    "struts": [
+        {"a": [3.0, 41.7, -11.05], "b": [2.6, 71.5, -3.93], "width": 1.8, "colour": "#b3262d"},
+        {"a": [-3.0, 41.7, -11.05], "b": [-2.6, 71.5, -3.93], "width": 1.8, "colour": "#b3262d"},
+        {"a": [3.0, 41.7, 11.05], "b": [2.6, 71.5, 3.93], "width": 1.8, "colour": "#b3262d"},
+        {"a": [-3.0, 41.7, 11.05], "b": [-2.6, 71.5, 3.93], "width": 1.8, "colour": "#b3262d"},
+    ],
+    "anchor_zone": [{"y_from_m": 48.8, "y_to_m": 69.4, "leg": 2}, {"y_from_m": 48.8, "y_to_m": 69.4, "leg": 3}],
     "mirror_for_other_pylons": True,
-    "reference_images": [CW + "4am_view_of_Nhat_Tan_Bridge_in_Hanoi.jpg", CW + "Cau_Nhat_Tan,_Ha_Noi,_VN_02.jpg"],
+    "reference_images": ["https://www.jsce.or.jp/committee/concrete/e/newsletter/newsletter43/Newsletter43_files/Tanaka%20award/1.pdf",
+                         CW + "Nhat_Tan_Bridge,_Hanoi,_Vietnam_(27100945420).jpg", CW + "Cau_Nhat_Tan,_Ha_Noi,_VN_14.jpg",
+                         CW + "4am_view_of_Nhat_Tan_Bridge_in_Hanoi.jpg"],
  },
  "cau-tran-thi-ly": TTL_PYLON,
  "cau-tu-lien": {
@@ -852,7 +879,6 @@ for _f in sorted(_glob.glob(os.path.join(_sd, "*.json"))):
     SHAPES[_p["id"]] = _p
 DROP_IMAGES = {
     "cau-bach-dang": ["media.vov.vn/sites/default/files/styles/og_image/public/images/vov_cau_bach_dang_7_KXCD.jpg"],   # resolves to the VOV logo
-    "cau-nhat-tan": ["Cau_Nhat_Tan%2C_Ha_Noi%2C_VN_02.jpg", "Cau_Nhat_Tan,_Ha_Noi,_VN_02.jpg"],                       # shows only the roadway
 }
 
 # ---------------- PHASE 6: fields the schema could not express before (shape review "can't express yet") ----------------
@@ -986,8 +1012,7 @@ REVIEW_R1 = {
     # round 7 (research/model-review/brief-r7-phuoc-khanh.md): scale_y 0.877 removed; the shape file now holds measured geometry
     "cau-phuoc-khanh": {"set": {"cables_per_side": 14, "deck_type": "concrete"}},  # height note lives in the shape file
     # round 13 (brief-r13-my-thuan-2.md): scale_y 0.967 removed; tip local 87.4 is the 125.5 m label
-    "cau-nhat-tan": {"set": {"cables_per_side": 11, "pylon_heights_m": [111] * 5, "pylon_colour": "grey"},
-        "note": "220 stays / 5 pylons = 11 per side per plane (JSCE); max pylon 111 m."},
+    # round 15 (brief-r15-nhat-tan.md): the shape file holds heights, stays and colours
     "cau-rach-mieu": {"set": {"deck_width_m": 15, "pylon_heights_m": [117, 117], "stay_colour": "orange", "pylon_colour": "#e6dcc3"},
         "pylon_custom": {"legs": None},   # filled below (legs moved to ±9.5 m at deck level)
         "bridge": {"pylons": "2 tháp chữ A (Y ngược), chân choãi, dây văng màu cam, cao 117 m", "pylons_en": "2 A-frame (inverted-Y) pylons with splayed feet, orange stays, 117 m"},
@@ -1061,6 +1086,7 @@ del REVIEW_R1["cau-long-hung"]["pylon_custom"]
 scale_custom(REVIEW_R1["cau-long-hung"]["set"]["pylon_custom"], 135.5 / 140)
 # keys that must reach data/bridges.json (a regression fails the build)
 EXPECT_R1 = {
+    "cau-nhat-tan": {"cables_per_side": 11, "colour_mode": "vivid", "deck_elevation_m": 30.1, "deck_crest_m": 3.4, "main_stay_deck_m": [23, 139]},  # round 15
     "cau-bai-chay": {"stay_colour": "yellow", "deck_crest_m": 8.0}, "cau-my-thuan": {"deck_crest_m": 10.5, "cables_per_side": 16, "stay_colour": "#7aa6cc"},
     "cau-bach-dang": {"stay_colour": "orange"}, "cau-rach-mieu": {"stay_colour": "orange"},
     "cau-tran-thi-ly": {"pylon_colour": "white", "stay_colour": "white", "back_stay_colour": "red", "back_stay_planes": 2,
@@ -1161,7 +1187,7 @@ for b in B:
         assert b["model3d"].get("extradosed") is True, bid
     assert sum(b["model3d"]["spans_m"]) > 0 and max(b["model3d"]["spans_m"]) >= b["main_span_m"] - 1, bid
 
-VIVID_OK = {"cau-ngoc-hoi", "cau-vam-cong", "cau-dai-ngai-1", "cau-cua-hoi", "cau-my-thuan-2"}   # G14 colour_mode "vivid" is opt-in per bridge (r8 Ngọc Hồi, r9 Vàm Cống, r11 Đại Ngãi 1, r12 Cửa Hội, r13 Mỹ Thuận 2)
+VIVID_OK = {"cau-ngoc-hoi", "cau-vam-cong", "cau-dai-ngai-1", "cau-cua-hoi", "cau-my-thuan-2", "cau-nhat-tan"}   # G14 colour_mode "vivid" is opt-in per bridge (r8 Ngọc Hồi, r9 Vàm Cống, r11 Đại Ngãi 1, r12 Cửa Hội, r13 Mỹ Thuận 2, r15 Nhật Tân)
 for b in B:
     m = b["model3d"]
     for k in NON_SCHEMA: assert k not in m, (b["id"], k)
@@ -1311,7 +1337,7 @@ for b in B:
         assert "rounded" not in b["pylons_en"] and "twin swords" not in b["pylons_en"] and "song kiếm" not in b["pylons"], "no Long Hưng / old crown text"
         assert "24,003" in b["cost"] and "TEDI" in b["investor"] and "37 m" not in m["notes"], (b["cost"], m["notes"])
         assert any("dantri.com.vn" in u for u in b["sources"]) and any("152342" in u for u in b["sources"]), b["sources"]
-    G15_OK = {"cau-tu-lien", "cau-phuoc-an", "cau-cat-lai", "cau-thuan-an", "cau-cua-hoi", "cau-my-thuan-2"}   # G15 main_stay_deck_m opt-in (r9 Phước An, r10 Cát Lái, Thuận An, r12 Cửa Hội, r13 Mỹ Thuận 2, r14 Tứ Liên)
+    G15_OK = {"cau-tu-lien", "cau-phuoc-an", "cau-cat-lai", "cau-thuan-an", "cau-cua-hoi", "cau-my-thuan-2", "cau-nhat-tan"}   # G15 main_stay_deck_m opt-in (r9 Phước An, r10 Cát Lái, Thuận An, r12 Cửa Hội, r13 Mỹ Thuận 2, r14 Tứ Liên, r15 Nhật Tân)
     assert b["id"] == "cau-tu-lien" or "stay_order" not in m, (b["id"], "G19 opt-in")
     assert b["id"] in G15_OK or "main_stay_deck_m" not in m, (b["id"], "G15 opt-in")
     assert b["id"] == "cau-phuoc-an" or "deck_closed" not in m, (b["id"], "G16 opt-in")
@@ -1402,6 +1428,30 @@ for b in B:
         assert b["width_m"] == 38.3 and b["span_arrangement"] == "165 + 350 + 165 m" and b["lanes"] == 8, b
         assert "Cổng Mặt Trời" in b["pylons"] and "Sun Gate" in b["pylons_en"] and b["confidence"] == "needs_check", b
         assert "derived" not in m["notes"] and "Width 32.3–38.3" not in b["notes"], (m["notes"], b["notes"])
+    if b["id"] == "cau-nhat-tan":   # round 15 (brief-r15-nhat-tan.md): 4-leg diamond, splayed lower legs, gothic-arch head, red anchor-box struts
+        pc = m["pylon_custom"]
+        assert m["spans_m"] == [150, 300, 300, 300, 300, 150] and "auxiliary_piers_m" not in m, m
+        assert m["pylon_heights_m"] == [108.3] * 5 and m["pylon_height_ref"] == "total", m
+        assert M3D["cau-nhat-tan"]["pylon_heights_m"] == [108.3] * 5 and M3D["cau-nhat-tan"]["pylon_shape"] == "diamond", "fallback in step"
+        assert m["deck_elevation_m"] == 30.1 and m["deck_crest_m"] == 3.4 and m["deck_depth_m"] == 3.0, m
+        assert m["cables_per_side"] == 11 and m["cable_planes"] == 2 and m["cable_pattern"] == "semi_fan", m
+        assert m["main_stay_deck_m"] == [23, 139] and m["back_stay_deck_m"] == [23, 143], m
+        assert m["colour_mode"] == "vivid" and m["pylon_colour"] == "#d9d6cf" and m["stay_colour"] == "#7f93a8", m
+        assert len(pc["legs"]) == 4, pc
+        assert [l["centerline"][-1] for l in pc["legs"]] == [[0, -3.68, -21.9], [0, -3.68, 21.9], [0, 74.76, -3.15], [0, 74.76, 3.15]], pc
+        assert "crossbeams_y_m" not in pc and "pile_cap" not in pc, "no cap (wells below low water); under-deck beam is a panel"
+        assert len(pc["panels"]) == 2, pc["panels"]
+        assert len(pc["struts"]) == 4 and all(st["colour"] == "#b3262d" for st in pc["struts"]), pc["struts"]
+        assert [(z["leg"], z["y_from_m"], z["y_to_m"]) for z in pc["anchor_zone"]] == [(2, 48.8, 69.4), (3, 48.8, 69.4)], pc["anchor_zone"]
+        assert PYLON["cau-nhat-tan"]["legs"] == pc["legs"] and PYLON["cau-nhat-tan"]["panels"] == pc["panels"], "old PYLON entry in step"
+        assert "cau-nhat-tan" not in REVIEW_R1 and "cau-nhat-tan" not in DROP_IMAGES, "round-1 entry and image flag removed"
+        assert not any("VN_02" in im["url"] or "VN_02" in im["source"] for im in b["images"]), b["images"]
+        assert "27100945420" in b["images"][0]["source"] and any("VN_14" in im["source"] for im in b["images"]), b["images"]
+        assert b["lanes"] == 8 and "PMU 85" in b["investor"] and "IHI" in b["investor"], b
+        assert any("jsce.or.jp" in s for s in b["sources"]) and any("vi.wikipedia.org" in s for s in b["sources"]), b["sources"]
+        assert "nav_clearance" not in b, "navigation clearance left out (source not verifiable)"
+        assert "hình thoi" in b["pylons"] and "gothic arch" in b["pylons_en"], b
+        assert "r15:" in m["notes"], m["notes"]
     if b["id"] == "cau-my-thuan-2":   # round 13 (brief-r13-my-thuan-2.md): A legs to a flat-topped slot, solid head, diamond foot on a pointed-hexagon cap
         pc = m["pylon_custom"]
         assert m["spans_m"] == [150, 350, 150] and "auxiliary_piers_m" not in m, m
