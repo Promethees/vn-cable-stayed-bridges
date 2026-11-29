@@ -247,14 +247,15 @@ add(id="cau-tu-lien", name_vi="Cầu Tứ Liên", name_en="Tứ Liên Bridge", s
     province="Hà Nội", province_former=["Hà Nội"], crosses="Sông Hồng",
     roads=[], construction_start=2025, opened=2027, main_span_m=500, total_length_m=1000, width_m=43,
     cable_stayed_spans=1, span_arrangement="50 + 200 + 500 + 200 + 50 m",
-    pylons="2 tháp kim cương – hai chân đan chéo (chữ X) phía trên mặt cầu, tiếp tục thành hai cột song song nối bằng thanh giằng ngắn gần đỉnh, đỉnh lệch cao; đỉnh tháp +185,0 m",
-    pylons_en="2 diamond-X pylons: legs cross above the deck and continue as two parallel posts with a short link near the top and staggered tops; top level +185.0 m",
+    pylons="2 tháp kim cương – hai chân đan chéo (chữ X) phía trên mặt cầu, tiếp tục thành hai cột song song nối bằng thanh giằng ngắn gần đỉnh, đỉnh lệch cao; đỉnh tháp +185,0 m, dây văng hai mặt phẳng đan chéo (neo thấp nhất trên tháp nối với điểm neo xa nhất trên dầm)",
+    pylons_en="2 diamond-X pylons: legs cross above the deck and continue as two parallel posts with a short link near the top and staggered tops; top level +185.0 m; two crossed stay planes (the lowest pylon anchor goes to the farthest deck anchor)",
     cost="≈20,100 tỷ VND", investor="Liên danh Vingroup (BT)",
     lat=21.0709, lng=105.8513,
     sources=["https://baolamdong.vn/cau-tu-lien-hon-20100-ty-dong-tien-do-thi-cong-va-lo-trinh-hop-long-nam-2027-455142.html", "https://cafef.vn/cau-day-vang-gan-20000-ty-dong-o-ha-noi-dang-thay-doi-dien-mao-the-nao-188261101071700319.chn",
              "https://vov.gov.vn/toan-canh-cau-tu-lien-bieu-tuong-moi-ben-song-hong-cua-ha-noi-dang-thanh-hinh-dtnew-1150575",   # general elevation drawing, deck, lanes
              "https://tienphong.vn/toan-canh-tien-do-sieu-du-an-cau-tu-lien-gan-20000-ty-dong-post1835217.tpo",   # 185 m, D2.5 m piles
-             "https://soha.vn/sieu-cong-trinh-gan-20000-ty-dong-so-huu-thiet-ke-van-xoan-doc-dao-do-lien-danh-vingroup-cua-ty-phu-pham-nhat-vuong-xay-dat-tien-do-ra-sao-sau-hon-mot-nam-khoi-cong-198261112162043713.htm",   # progress end-10/2026
+             "https://soha.vn/sieu-cong-trinh-gan-20000-ty-dong-so-huu-thiet-ke-van-xoan-doc-dao-do-lien-danh-vingroup-cua-ty-phu-pham-nhat-vuong-xay-dat-tien-do-ra-sao-sau-hon-mot-nam-khoi-cong-198261112162043713.htm",   # progress end-10/2026; K0 stays at the top
+             "https://hanoionline.vn/tu-lien-cay-cau-day-vang-quy-mo-lon-nhat-ha-noi-331834.htm",   # two planes, stays "đan chéo", "cấu trúc xoắn"
              OSM], confidence="verified",
     notes="Started 19/5/2025. Main-span closure target 30/7/2027, opening target 10/10/2027. Total length is for the main cable-stayed bridge only. Connects Tây Hồ (Nghi Tàm) and Đông Anh; road name not set. Progress end-10/2026: 26.85 %; pylons P37 6/37 lifts, P38 5/37. The 158 m / 60 m / 8-lane figures belong to the 2024 WATG 'dragon' competition scheme, not the built design.")
 
@@ -482,7 +483,7 @@ M3D = {
  "cau-hoa-son": m3d([40, 40, 150, 550, 150, 40, 40], "inverted_Y", [187, 187], "total", 2, "fan", 21.0, "composite", cps=22,
     notes="Main bridge (40 + 40 + 150 + 550 + 150 + 40 + 40) m, L = 1,010 m (TEDI); 550 m main span, 187 m inverted-Y 'mountain peak' pylons (press). 21.0 m hybrid PC / steel-composite deck. 22 stays per side per plane (estimated)."),
  "cau-tu-lien": m3d([250, 500, 250], "other", [185, 185], "total", 2, "semi_fan", 43.0, "steel", cps=19,
-    notes="1,000 m main bridge, 50 + 200 + 500 + 200 + 50 m with an auxiliary pier in each side span (VOV general elevation), 185 m pylons (top level +185.0), 43 m steel deck. Diamond-X pylons per the official render: legs cross above the deck and continue as two parallel posts with a short link near the top and staggered tops. 19 stays per side per plane at 12 m (152 total). Deck levels +24.5 (ends) / +25.6 (pylons) / +26.2 (mid-span); water modelled at datum 0 (dry season ≈ +1 to +3). Round 8: diamond-X pylon, spans/aux piers/stays from the VOV general elevation drawing; the earlier 'client feedback 11/2026' reading (legs merging into two twisted blades, 170/155 m tops) is superseded by the user's official render."),
+    notes="1,000 m main bridge, 50 + 200 + 500 + 200 + 50 m with an auxiliary pier in each side span (VOV general elevation), 185 m pylons (top level +185.0), 43 m steel deck. Diamond-X pylons per the official render: legs cross above the deck and continue as two parallel posts with a short link near the top and staggered tops. 19 stays per side per plane at 12 m (152 total). Deck levels +24.5 (ends) / +25.6 (pylons) / +26.2 (mid-span); water modelled at datum 0 (dry season ≈ +1 to +3). Round 8: diamond-X pylon, spans/aux piers/stays from the VOV general elevation drawing; the earlier 'client feedback 11/2026' reading (legs merging into two twisted blades, 170/155 m tops) is superseded by the user's official render. Round 14: crossed ('twisted', đan chéo) stays: in each plane the stay nearest the pylon on the deck anchors highest on the pylon (K0 at the top, Soha 11/2026) and the farthest anchors lowest, so the fans show a concave envelope as in the VOV elevation drawing; main deck anchors 28–244 m (12 m closure)."),
  # fallback only: research/shapes/cau-dai-ngai-1.json (pass 2) wins; kept in step with it (round 11)
  "cau-dai-ngai-1": m3d([210, 450, 210], "inverted_Y", [110, 110], "above_deck", 2, "semi_fan", 21.5, "composite", cps=20,
     notes="Fallback; see research/shapes/cau-dai-ngai-1.json (round 11: official render, A legs merging at ≈68 m, deck 41 + crest 8.5)."),
@@ -767,7 +768,7 @@ PYLON = {
     #   separate legs so each stay plane anchors on its own post (customZone matches planes by the leg's mean z;
     #   a crossing leg would average to the wrong side). Struts, not crossbeams_y_m: with four legs that would join
     #   consecutive legs diagonally.
-    "description": "Diamond-X pylon (Tứ Liên official render): two straight legs rise from separate feet in the river, splay outward to a knee just outside the deck edges where a deep crossbeam carries the girder, then lean inward through the deck and CROSS at the centreline (X) ≈ 40% of the above-deck height; each leg continues past the crossing and turns vertical as the opposite upper post. Two slender parallel posts ≈ 8.5 m apart (≈4 m slot), offset ±1.5 m along the bridge (slight twist), with flat tops staggered ≈9.5 m and a short link just below the lower top. Semi-fan stays in two inclined planes from the posts to the deck edges.",
+    "description": "Diamond-X pylon (Tứ Liên official render): two straight legs rise from separate feet in the river, splay outward to a knee just outside the deck edges where a deep crossbeam carries the girder, then lean inward through the deck and CROSS at the centreline (X) ≈ 40% of the above-deck height; each leg continues past the crossing and turns vertical as the opposite upper post. Two slender parallel posts ≈ 8.5 m apart (≈4 m slot), offset ±1.5 m along the bridge (slight twist), with flat tops staggered ≈9.5 m and a short link just below the lower top. Crossed semi-fan stays (reversed order, đan chéo) in two inclined planes from the posts to the deck edges.",
     "legs": [
         {"centerline": [[0, -25.0, -16], [0, -17, -24.5], [0, -8.5, -33], [0, 0, -29.0], [0, 30, -15.0], [0, 62, 0], [0.9, 68, 2.4], [1.5, 74, 4.25]],
          "width_base_m": 8.0, "width_top_m": 5.5, "depth_base_m": 11.0, "depth_top_m": 8.5},
@@ -1018,7 +1019,8 @@ REVIEW_R1 = {
     # water-to-tip height in the official elevation render); the note lives in the shape file, not as "Review r1:"
     "cau-hoa-son": {"set": {"deck_elevation_m": 55}},
     # round 8 (research/model-review/brief-r8-tu-lien.md): scale_y 0.94 removed, the diamond-X pylon is at real scale
-    "cau-tu-lien": {"set": {"deck_elevation_m": 24.5, "deck_crest_m": 1.7, "auxiliary_piers_m": [50, 950], "cables_per_side": 19,
+    # round 14 (brief-r14-tu-lien-stays.md): crossed ("đan chéo") stays, G19 stay_order; main deck anchors 28–244 m
+    "cau-tu-lien": {"set": {"stay_order": "reversed", "main_stay_deck_m": [28, 244], "deck_elevation_m": 24.5, "deck_crest_m": 1.7, "auxiliary_piers_m": [50, 950], "cables_per_side": 19,
                             "back_stay_deck_m": [28, 244], "pylon_colour": "#e8e0cc", "stay_colour": "white"}},  # note lives in M3D
     "cau-long-hung": {"set": {"deck_crest_m": 6, "deck_width_m": 37, "auxiliary_piers_m": [60, 640]},
         "pylon_custom": None,   # filled below
@@ -1251,6 +1253,9 @@ for b in B:
         assert m["spans_m"] == [250, 500, 250] and m["auxiliary_piers_m"] == [50, 950], m
         assert m["deck_elevation_m"] == 24.5 and m["deck_crest_m"] == 1.7 and m["deck_width_m"] == 43.0, m
         assert m["cables_per_side"] == 19 and m["back_stay_deck_m"] == [28, 244] and m["cable_planes"] == 2, m
+        assert m["stay_order"] == "reversed" and m["main_stay_deck_m"] == [28, 244], m   # round 14: crossed stays (G19)
+        assert "đan chéo" in b["pylons"] and "crossed" in b["pylons_en"] and "Round 14" in m["notes"], b
+        assert any("hanoionline.vn" in u for u in b["sources"]), b["sources"]
         assert m["pylon_colour"] == "#e8e0cc" and m["stay_colour"] == "white", m
         assert len(pc["legs"]) == 4 and "crossbeams_y_m" not in pc and "twist_deg" not in str(pc), "no scale/blades"
         assert [l["centerline"][-1][1] for l in pc["legs"]] == [74, 74, 159.5, 150], "not rescaled (scale_y removed)"
@@ -1306,7 +1311,8 @@ for b in B:
         assert "rounded" not in b["pylons_en"] and "twin swords" not in b["pylons_en"] and "song kiếm" not in b["pylons"], "no Long Hưng / old crown text"
         assert "24,003" in b["cost"] and "TEDI" in b["investor"] and "37 m" not in m["notes"], (b["cost"], m["notes"])
         assert any("dantri.com.vn" in u for u in b["sources"]) and any("152342" in u for u in b["sources"]), b["sources"]
-    G15_OK = {"cau-phuoc-an", "cau-cat-lai", "cau-thuan-an", "cau-cua-hoi", "cau-my-thuan-2"}   # G15 main_stay_deck_m opt-in (r9 Phước An, r10 Cát Lái, Thuận An, r12 Cửa Hội, r13 Mỹ Thuận 2)
+    G15_OK = {"cau-tu-lien", "cau-phuoc-an", "cau-cat-lai", "cau-thuan-an", "cau-cua-hoi", "cau-my-thuan-2"}   # G15 main_stay_deck_m opt-in (r9 Phước An, r10 Cát Lái, Thuận An, r12 Cửa Hội, r13 Mỹ Thuận 2, r14 Tứ Liên)
+    assert b["id"] == "cau-tu-lien" or "stay_order" not in m, (b["id"], "G19 opt-in")
     assert b["id"] in G15_OK or "main_stay_deck_m" not in m, (b["id"], "G15 opt-in")
     assert b["id"] == "cau-phuoc-an" or "deck_closed" not in m, (b["id"], "G16 opt-in")
     assert b["id"] in ("cau-thuan-an", "cau-cua-hoi") or "deck_haunch" not in m, (b["id"], "G17 opt-in")

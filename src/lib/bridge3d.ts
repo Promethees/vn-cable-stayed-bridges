@@ -615,6 +615,14 @@ export function buildBridgeGeometry(
     mainDeck = [mainDeck[1], mainDeck[0]];
   }
   let mainDeckClamped = false;
+  // G19: stay order. 'reversed' (Tứ Liên, "dây đan chéo"): the stay nearest the pylon on the deck anchors highest on the
+  // pylon and the farthest one lowest, so every stay on a side crosses the others (concave envelope). Deck and pylon
+  // anchor positions are unchanged, only the pairing flips; j stays the deck index (staging, thinning). Harp: ignored.
+  let reversed = m.stay_order === 'reversed';
+  if (reversed && pattern === 'harp') {
+    warnings.push('stay_order ignored for harp stays');
+    reversed = false;
+  }
 
   /** anchor zone, leg curve and face offset serving a cable plane of a custom pylon */
   // per-side anchor zones (G8): when any zone names a side, stays on the main / back side use only the zones for
@@ -702,7 +710,8 @@ export function buildBridgeGeometry(
         }
         const n = back ? backCount : perSide;
         for (let j = 0; j < n; j++) {
-          const t = n === 1 ? 1 : j / (n - 1); // 0 = nearest the pylon
+          const t = n === 1 ? 1 : j / (n - 1); // deck parameter: 0 = nearest the pylon
+          const tp = reversed ? 1 - t : t; // pylon-anchor parameter: 0 = lowest (G19 reverses the pairing)
           let top: Vec3;
           let x: number;
           if (harp) {
@@ -714,7 +723,7 @@ export function buildBridgeGeometry(
             const lim = (d: number) => clamp(d, 1, Math.max(1, toEnd - 1));
             const d0 = lim(backDeck[0]);
             x = p.x + side * (d0 + (lim(backDeck[1]) - d0) * t);
-            top = p.custom ? customAnchor(pi, anchorPlane, t, back, zN) : atY(H * (lo + (hi - lo) * t));
+            top = p.custom ? customAnchor(pi, anchorPlane, tp, back, zN) : atY(H * (lo + (hi - lo) * tp));
           } else if (!back && mainDeck) {
             // G15: fixed main-side deck range, measured from the pylon station toward the main span (≤ reach − 1)
             const lim = (d: number) => {
@@ -724,7 +733,7 @@ export function buildBridgeGeometry(
             };
             const d0 = lim(mainDeck[0]);
             x = p.x + side * (d0 + (lim(mainDeck[1]) - d0) * t);
-            top = p.custom ? customAnchor(pi, anchorPlane, t, back, zN) : atY(H * (lo + (hi - lo) * t));
+            top = p.custom ? customAnchor(pi, anchorPlane, tp, back, zN) : atY(H * (lo + (hi - lo) * tp));
           } else {
             x = p.x + side * r * (f0 + (f1 - f0) * t);
             // back-span anchors close to an auxiliary pier sit on it (the pier takes the back-stay force)
@@ -732,8 +741,8 @@ export function buildBridgeGeometry(
               const near = auxiliaryPiers.find((a) => Math.abs(a - x) < AUX_SNAP && Math.sign(a - p.x) === side);
               if (near !== undefined) x = near;
             }
-            // outer stays anchor highest (no crossing); fan: all at one point
-            top = p.custom ? customAnchor(pi, anchorPlane, t, back, zN) : atY(H * (lo + (hi - lo) * t));
+            // normal order: outer stays anchor highest (no crossing); reversed (G19): outer stays lowest; fan: all at one point
+            top = p.custom ? customAnchor(pi, anchorPlane, tp, back, zN) : atY(H * (lo + (hi - lo) * tp));
           }
           if (!onBuiltDeck(x)) continue;
           if (nPlanes !== planes && !bySide) {

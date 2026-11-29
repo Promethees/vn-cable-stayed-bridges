@@ -1268,3 +1268,108 @@ describe('G17 deck_haunch (Thuận An)', () => {
     expect(soffitAt(g, 120)).toBeCloseTo(g.deckY(120) - 9.5, 6);
   });
 });
+
+describe('stay order (G19)', () => {
+  const sf: Partial<Model3D> = { cable_pattern: 'semi_fan', cables_per_side: 8, back_stay_deck_m: [20, 140], main_stay_deck_m: [20, 260] };
+  type C = { pylon: number; side: number; plane: number; j: number };
+  const key = (c: C) => `${c.pylon}/${c.side}/${c.plane}/${c.j}`;
+  const groupsOf = <T extends C>(cs: T[]) => {
+    const g = new Map<string, T[]>();
+    for (const c of cs) {
+      const k = `${c.pylon}/${c.side}/${c.plane}`;
+      g.set(k, [...(g.get(k) ?? []), c]);
+    }
+    return g;
+  };
+
+  it('reversed: the nearest deck anchor goes highest and the farthest lowest, on every side and plane', () => {
+    const n = build(sf);
+    const r = build({ ...sf, stay_order: 'reversed' });
+    expect(r.cables).toHaveLength(n.cables.length);
+    expect(r.warnings.some((w) => w.includes('stay_order'))).toBe(false);
+    const groups = groupsOf(r.cables);
+    expect(groups.size).toBe(8); // 2 pylons × 2 sides × 2 planes
+    for (const cs of groups.values()) {
+      const byDeck = [...cs].sort((a, b) => Math.abs(a.deck[0] - a.top[0]) - Math.abs(b.deck[0] - b.top[0]));
+      for (let i = 1; i < byDeck.length; i++) expect(byDeck[i].top[1]).toBeLessThan(byDeck[i - 1].top[1]);
+    }
+  });
+
+  it('reversed only re-pairs: deck anchors unchanged, pylon anchors are the normal set mirrored in j', () => {
+    const n = build(sf);
+    const r = build({ ...sf, stay_order: 'reversed' });
+    const nm = new Map(n.cables.map((c) => [key(c), c]));
+    for (const c of r.cables) {
+      const a = nm.get(key(c))!;
+      expect(c.deck).toEqual(a.deck);
+      expect(c.back).toBe(a.back);
+      const mirror = nm.get(key({ ...c, j: 8 - 1 - c.j }))!;
+      expect(c.top[1]).toBeCloseTo(mirror.top[1], 6);
+      expect(c.top[2]).toBeCloseTo(mirror.top[2], 6);
+    }
+  });
+
+  it('normal is the default; harp ignores reversed with a warning', () => {
+    const nrm = build({ ...sf, stay_order: 'normal' });
+    const omit = build(sf);
+    expect(nrm.cables).toEqual(omit.cables);
+    expect(nrm.warnings).toEqual(omit.warnings);
+    expect(nrm.pylons).toEqual(omit.pylons);
+    const harp = build({ cable_pattern: 'harp', stay_order: 'reversed' });
+    expect(harp.warnings).toContain('stay_order ignored for harp stays');
+    const plain = build({ cable_pattern: 'harp' });
+    expect(harp.cables).toEqual(plain.cables);
+    expect(harp.warnings.filter((w) => w !== 'stay_order ignored for harp stays')).toEqual(plain.warnings);
+  });
+
+  it('fan: reversed gives the same anchor heights', () => {
+    expect(build({ stay_order: 'reversed' }).cables.map((c) => c.top[1])).toEqual(build({}).cables.map((c) => c.top[1]));
+  });
+
+  it('validation accepts only normal / reversed', () => {
+    expect(model3dProblems({ ...base, stay_order: 'twisted' } as unknown as Model3D)).toContain('stay_order');
+    expect(model3dProblems({ ...base, stay_order: 'reversed' })).not.toContain('stay_order');
+    expect(model3dProblems({ ...base, stay_order: 'normal' })).not.toContain('stay_order');
+  });
+
+  it('custom pylon (Tứ Liên-like posts): reversed per plane, no plane crossing, j 0 at the top of the zone', () => {
+    const tl: Partial<Model3D> = {
+      spans_m: [250, 500, 250], pylon_shape: 'other', pylon_heights_m: [159.5, 159.5], pylon_height_ref: 'above_deck',
+      cable_pattern: 'semi_fan', cables_per_side: 19, deck_width_m: 43, deck_elevation_m: 24.5, auxiliary_piers_m: [50, 950],
+      back_stay_deck_m: [28, 244], main_stay_deck_m: [28, 244], stay_order: 'reversed',
+      pylon_custom: {
+        description: 'Tứ Liên-like diamond-X with two parallel posts',
+        legs: [
+          { centerline: [[0, -25, -16], [0, -8.5, -33], [0, 30, -15], [0, 62, 0], [1.5, 74, 4.25]], width_base_m: 8, width_top_m: 5.5 },
+          { centerline: [[0, -25, 16], [0, -8.5, 33], [0, 30, 15], [0, 62, 0], [-1.5, 74, -4.25]], width_base_m: 8, width_top_m: 5.5 },
+          { centerline: [[-1.5, 74, -4.25], [-1.5, 115, -4.25], [-1.5, 159.5, -4.25]], width_base_m: 5, width_top_m: 4.5 },
+          { centerline: [[1.5, 74, 4.25], [1.5, 112, 4.25], [1.5, 150, 4.25]], width_base_m: 5, width_top_m: 4.5 },
+        ],
+        anchor_zone: [{ leg: 2, y_from_m: 92, y_to_m: 141 }, { leg: 3, y_from_m: 92, y_to_m: 141 }],
+      },
+    };
+    const g = build(tl);
+    expect(g.warnings).toEqual([]);
+    expect(g.cables).toHaveLength(19 * 2 * 2 * 2);
+    for (const p of g.pylons) {
+      const E = g.deckY(p.x);
+      for (const cs of groupsOf(g.cables.filter((c) => c.pylon === p.index)).values()) {
+        expect(cs).toHaveLength(19);
+        const byJ = [...cs].sort((a, b) => a.j - b.j);
+        expect(byJ[0].top[1]).toBeCloseTo(E + 141, 6);
+        expect(byJ[18].top[1]).toBeCloseTo(E + 92, 6);
+        for (let i = 1; i < 19; i++) {
+          expect(byJ[i].top[1]).toBeLessThan(byJ[i - 1].top[1]);
+          expect(Math.abs(byJ[i].deck[0] - p.x)).toBeGreaterThan(Math.abs(byJ[i - 1].deck[0] - p.x));
+        }
+        for (const c of cs) {
+          expect(Math.sign(c.top[2])).toBe(Math.sign(c.deck[2]));
+          if (c.plane === 0) expect(c.top[2]).toBeLessThan(0);
+        }
+        const d = cs.map((c) => Math.abs(c.deck[0] - p.x));
+        expect(Math.min(...d)).toBeCloseTo(28, 6);
+        expect(Math.max(...d)).toBeCloseTo(244, 6);
+      }
+    }
+  });
+});

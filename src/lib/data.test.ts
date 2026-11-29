@@ -423,7 +423,30 @@ describe.each(files)('%s', (file) => {
       const d = back.map((c) => Math.abs(c.deck[0] - p.x));
       expect(Math.min(...d)).toBeCloseTo(28, 0);
       expect(Math.max(...d)).toBeCloseTo(244, 0);
+      // round 14 (G19): crossed stays. On every side and plane of both pylons the j = 0 stay (nearest the pylon on
+      // the deck) is anchored highest (≈141 m) and the j = 18 stay (farthest) lowest (≈92 m); deck 28–244 m both sides
+      const groups = new Map<string, typeof cs>();
+      for (const c of cs) groups.set(`${c.side}/${c.plane}`, [...(groups.get(`${c.side}/${c.plane}`) ?? []), c]);
+      expect(groups.size).toBe(4);
+      for (const fan of groups.values()) {
+        const byJ = [...fan].sort((a, c) => a.j - c.j);
+        expect(byJ).toHaveLength(19);
+        expect(byJ[0].top[1] - g.deckY(p.x)).toBeCloseTo(141, 0);
+        expect(byJ[18].top[1] - g.deckY(p.x)).toBeCloseTo(92, 0);
+        const dist = byJ.map((c) => Math.abs(c.deck[0] - p.x));
+        expect(dist[0]).toBeCloseTo(28, 6);
+        expect(dist[18]).toBeCloseTo(244, 6);
+        for (let i = 1; i < 19; i++) {
+          expect(byJ[i].top[1]).toBeLessThan(byJ[i - 1].top[1]);
+          expect(dist[i] - dist[i - 1]).toBeCloseTo(12, 6);
+        }
+      }
     }
+    expect(m.stay_order).toBe('reversed');
+    expect(m.main_stay_deck_m).toEqual([28, 244]);
+    expect(g.cables).toHaveLength(152);
+    expect(b.pylons).toContain('đan chéo');
+    expect(b.sources.some((u) => u.includes('hanoionline.vn'))).toBe(true);
     expect(g.colours.pylon).toBe('#e8e0cc');
     expect(g.colours.stay).toBe('white');
   });
@@ -784,7 +807,9 @@ describe.each(files)('%s', (file) => {
     expect(Math.min(...mainXs.filter((x) => x > 262.5)) - Math.max(...mainXs.filter((x) => x < 262.5))).toBeCloseTo(40, 6);
     // G15/G16 are opt-in: G16 deck_closed only Phước An; G15 main_stay_deck_m Phước An, Cát Lái and Thuận An (r10)
     expect(bridges.filter((x) => x.model3d?.deck_closed).map((x) => x.id)).toEqual(['cau-phuoc-an']);
-    expect(bridges.filter((x) => x.model3d?.main_stay_deck_m).map((x) => x.id).sort()).toEqual(['cau-cat-lai', 'cau-cua-hoi', 'cau-my-thuan-2', 'cau-phuoc-an', 'cau-thuan-an']);
+    expect(bridges.filter((x) => x.model3d?.main_stay_deck_m).map((x) => x.id).sort()).toEqual(['cau-cat-lai', 'cau-cua-hoi', 'cau-my-thuan-2', 'cau-phuoc-an', 'cau-thuan-an', 'cau-tu-lien']);
+    // G19 stay_order is opt-in: only Tứ Liên (crossed stays, round 14)
+    expect(bridges.filter((x) => x.model3d?.stay_order !== undefined).map((x) => x.id)).toEqual(['cau-tu-lien']);
   });
 
   it('Cát Lái (round 10): TEDI "giọt nước" pylon straddling the 33.5 m deck, loop below, two separate tips, 22 semi-fan stays', () => {
@@ -1230,7 +1255,7 @@ describe.each(files)('%s', (file) => {
     const KEYS = new Set([
       'spans_m', 'pylon_shape', 'pylon_heights_m', 'pylon_height_ref', 'cable_planes', 'cable_pattern', 'cables_per_side',
       'deck_width_m', 'deck_type', 'approach_length_m', 'extradosed', 'deck_plan_radius_m', 'deck_crest_m', 'deck_elevation_m',
-      'auxiliary_piers_m', 'pylon_colour', 'stay_colour', 'back_stay_colour', 'deck_colour', 'back_stay_planes', 'back_stay_count', 'back_stay_deck_m', 'main_stay_deck_m', 'deck_closed', 'deck_section', 'deck_haunch',
+      'auxiliary_piers_m', 'pylon_colour', 'stay_colour', 'back_stay_colour', 'deck_colour', 'back_stay_planes', 'back_stay_count', 'back_stay_deck_m', 'main_stay_deck_m', 'stay_order', 'deck_closed', 'deck_section', 'deck_haunch',
       'deck_depth_m', 'colour_mode', 'pylon_custom', 'confidence', 'notes',
     ]);
     for (const b of bridges) {

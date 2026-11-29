@@ -89,6 +89,12 @@ interface Model3D {
   main_stay_deck_m?: [number, number]; // G15: the same for the main sides (main span, or toward the next pylon): deck anchors
                                  //   from..to metres from the pylon station, clamped to [1, stay reach − 1] (half-way to the
                                  //   next pylon; warning); swapped if from > to; ignored for harp (warning). Phước An: [24, 105]
+  stay_order?: "normal" | "reversed"; // G19, default "normal": on each side and plane the stay nearest the pylon on the
+                                 //   deck anchors lowest on the pylon (nested, no crossing). "reversed" (Tứ Liên, "dây đan
+                                 //   chéo"): the nearest deck anchor goes to the highest pylon anchor and the farthest to the
+                                 //   lowest, so all stays on a side cross (concave envelope). Main and back sides, built-in and
+                                 //   custom pylons, with or without main/back_stay_deck_m. Deck and pylon anchor positions are
+                                 //   unchanged; only the pairing flips. Harp: ignored (warning). Fan: no visible effect
   deck_closed?: boolean;         // G16: deck is continuous (all closures done) although the bridge is not open. With status
                                  //   under_construction the full deck is drawn with no form travellers; the status is unchanged
   auxiliary_piers_m?: number[];  // auxiliary piers, distances from the unit start (back-stays may anchor over them)

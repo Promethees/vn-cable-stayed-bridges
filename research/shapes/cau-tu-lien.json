@@ -9,7 +9,7 @@
   "crossbeams": "fixed (under-deck crossbeam + short link at y 145 between the posts, both struts)",
   "head": "fixed (two parallel posts 8.5 m c/c, ±1.5 m x-offset, flat staggered tops 159.5 / 150 m; old twisted blades removed)",
   "proportions": "pass (knee/(crossing−knee) ≈ 0.47; post c/c / knee spacing ≈ 0.13; lower/taller top 0.94; label ≈185 m, scale_y removed)",
-  "stays": "fixed (19 per side per plane, two planes from the posts to the deck edges, anchored 92–141 m, back stays 28–244 m)",
+  "stays": "fixed (19 per side per plane, two planes from the posts to the deck edges, anchored 92–141 m; deck 28–244 m both sides; round 14: crossed / reversed order, G19 stay_order)",
   "deck / aux piers": "fixed (aux piers at 50 / 950 m; deck +24.5 with 1.7 m crest; nav box 80 × 10 m)",
   "colour": "fixed (cream #e8e0cc pylons, white stays)"
  },
@@ -20,6 +20,7 @@
   "Official render + construction photo",
   "Round 8 (brief-r8-tu-lien.md): the user's official render shows a diamond-X pylon; the 'client feedback 11/2026' merge + twisted blades reading is superseded",
   "Diamond-X: legs cross at ≈0.39 H, continue as the opposite parallel posts, link near the top, staggered tops; under-deck crossbeam at the knees",
-  "Spans 50 + 200 + 500 + 200 + 50 m (aux piers), 19 stays per side per plane and nav box 80 × 10 m from the VOV general elevation drawing"
+  "Spans 50 + 200 + 500 + 200 + 50 m (aux piers), 19 stays per side per plane and nav box 80 × 10 m from the VOV general elevation drawing",
+  "Round 14 (brief-r14-tu-lien-stays.md): crossed stays (đan chéo): nearest deck anchor to the highest pylon anchor, farthest to the lowest (G19 stay_order reversed); main deck anchors 28–244 m"
  ]
 }

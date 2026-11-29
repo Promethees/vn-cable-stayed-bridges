@@ -108,6 +108,11 @@ export interface Model3D {
   /** G15: main-side deck anchors (main span, or toward the next pylon) spread linearly [from, to] metres from the
    *  pylon station (t = 0 lowest pylon anchor ↔ from), clamped to the stay reach − 1; ignored for harp */
   main_stay_deck_m?: [number, number];
+  /** G19: stay pairing on each side and plane. 'normal' (default): the stay nearest the pylon on the deck anchors lowest
+   *  on the pylon (nested, no crossing). 'reversed' (Tứ Liên, "dây đan chéo"): nearest deck anchor ↔ highest pylon anchor,
+   *  farthest ↔ lowest, so all stays on a side cross. Main and back sides, built-in and custom pylons; anchor positions
+   *  unchanged; ignored for harp (warning); no visible effect for fan */
+  stay_order?: 'normal' | 'reversed';
   /** G16: the deck is continuous (all closures done) although the bridge is not open: an under-construction bridge
    *  draws the full deck with no form travellers (the status is unchanged) */
   deck_closed?: boolean;
