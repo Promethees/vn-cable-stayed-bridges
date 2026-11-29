@@ -1373,3 +1373,139 @@ describe('stay order (G19)', () => {
     }
   });
 });
+
+describe('back stay order (G20)', () => {
+  // Trần Thị Lý-like: 4 × 50 + 230 unit, 12° leaning blade at station 200, 33 main stays in one plane, 2 × 15 back
+  const ttl: Partial<Model3D> = {
+    spans_m: [200, 230], auxiliary_piers_m: [50, 100, 150], pylon_shape: 'single', pylon_heights_m: [145], pylon_height_ref: 'total',
+    deck_elevation_m: 11, deck_width_m: 34.5, cable_planes: 1, back_stay_planes: 2, cable_pattern: 'semi_fan', cables_per_side: 33,
+    back_stay_count: 15, back_stay_deck_m: [181, 195], back_stay_order: 'reversed',
+    pylon_custom: {
+      description: 'TTL-like leaning blade',
+      legs: [
+        { centerline: [[0.4, -2, 0], [-13.8, 65, 0], [-28.5, 134, 0]], width_base_m: 6, width_top_m: 4, depth_base_m: 11, depth_top_m: 4.5 },
+        { centerline: [[0, -10.5, 0], [0, -6, 0], [0, -2, 0]], width_base_m: 12, width_top_m: 12, depth_base_m: 15, depth_top_m: 15 },
+      ],
+      anchor_zone: [{ y_from_m: 48, y_to_m: 126, leg: 0, side: 'main' }, { y_from_m: 68, y_to_m: 126, leg: 0, side: 'back' }],
+    },
+  };
+  type C = { deck: number[]; top: number[] };
+  /** proper intersection of the two cables projected on the elevation (x–y) */
+  const crossInElevation = (a: C, b: C) => {
+    const o = (p: number[], q: number[], r: number[]) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+    return o(a.deck, a.top, b.deck) * o(a.deck, a.top, b.top) < 0 && o(b.deck, b.top, a.deck) * o(b.deck, b.top, a.top) < 0;
+  };
+  const dist = (c: C, px: number) => Math.abs(c.deck[0] - px);
+
+  it('TTL: crossed back planes (nearest deck anchor highest), every back pair crosses in elevation, main nested', () => {
+    const g = build(ttl);
+    expect(g.warnings).toEqual([]);
+    const px = g.pylons[0].x;
+    const E = g.deckY(px);
+    const back = g.cables.filter((c) => c.back);
+    const main = g.cables.filter((c) => !c.back);
+    expect(back).toHaveLength(30);
+    expect(main).toHaveLength(33);
+    for (const z of [-17.25, 17.25]) {
+      const plane = back.filter((c) => c.deck[2] === z).sort((a, b) => dist(a, px) - dist(b, px));
+      expect(plane).toHaveLength(15);
+      expect(plane[0].top[1] - E).toBeCloseTo(126, 6);
+      expect(plane[14].top[1] - E).toBeCloseTo(68, 6);
+      for (let i = 1; i < 15; i++) expect(plane[i].top[1]).toBeLessThan(plane[i - 1].top[1]);
+      for (let i = 0; i < 15; i++) for (let k = i + 1; k < 15; k++) expect(crossInElevation(plane[i], plane[k])).toBe(true);
+    }
+    const m = [...main].sort((a, b) => dist(a, px) - dist(b, px));
+    expect(m[0].top[1] - E).toBeCloseTo(48, 6);
+    for (let i = 1; i < m.length; i++) expect(m[i].top[1]).toBeGreaterThan(m[i - 1].top[1]);
+  });
+
+  it('only re-pairs the back side: deck anchors and main stays unchanged vs normal', () => {
+    const r = build(ttl);
+    const n = build({ ...ttl, back_stay_order: 'normal' });
+    expect(r.cables.map((c) => c.deck)).toEqual(n.cables.map((c) => c.deck));
+    expect(r.cables.filter((c) => !c.back)).toEqual(n.cables.filter((c) => !c.back));
+    expect(r.cables.filter((c) => c.back).map((c) => c.top)).not.toEqual(n.cables.filter((c) => c.back).map((c) => c.top));
+    // normal: nested (nearest deck anchor lowest)
+    const px = n.pylons[0].x;
+    for (const z of [-17.25, 17.25]) {
+      const plane = n.cables.filter((c) => c.back && c.deck[2] === z).sort((a, b) => dist(a, px) - dist(b, px));
+      for (let i = 1; i < 15; i++) expect(plane[i].top[1]).toBeGreaterThan(plane[i - 1].top[1]);
+    }
+  });
+
+  it('overrides stay_order on back sides only: stay_order reversed + back_stay_order normal', () => {
+    const sf: Partial<Model3D> = { cable_pattern: 'semi_fan', cables_per_side: 8, back_stay_deck_m: [20, 140], main_stay_deck_m: [20, 260] };
+    const g = build({ ...sf, stay_order: 'reversed', back_stay_order: 'normal' });
+    const all = build({ ...sf, stay_order: 'reversed' });
+    const none = build(sf);
+    expect(g.cables.filter((c) => !c.back)).toEqual(all.cables.filter((c) => !c.back));
+    expect(g.cables.filter((c) => c.back)).toEqual(none.cables.filter((c) => c.back));
+  });
+
+  it('unset is identical to before (Tứ Liên-like stay_order reversed on all sides)', () => {
+    const sf: Partial<Model3D> = { cable_pattern: 'semi_fan', cables_per_side: 8, back_stay_deck_m: [20, 140], stay_order: 'reversed' };
+    const omit = build(sf);
+    expect(JSON.stringify(build({ ...sf, back_stay_order: undefined }))).toBe(JSON.stringify(omit));
+    expect(build({ ...sf, back_stay_order: 'reversed' }).cables).toEqual(omit.cables);
+  });
+
+  it('harp ignores it with a warning and keeps the normal pairing', () => {
+    const harp = build({ cable_pattern: 'harp', back_stay_order: 'reversed' });
+    const plain = build({ cable_pattern: 'harp' });
+    expect(harp.warnings).toContain('back_stay_order ignored for harp stays');
+    expect(harp.cables).toEqual(plain.cables);
+    expect(harp.warnings.filter((w) => w !== 'back_stay_order ignored for harp stays')).toEqual(plain.warnings);
+  });
+
+  it('validation accepts only normal / reversed', () => {
+    expect(model3dProblems({ ...base, back_stay_order: 'twisted' } as unknown as Model3D)).toContain('back_stay_order');
+    expect(model3dProblems({ ...base, back_stay_order: 'reversed' })).not.toContain('back_stay_order');
+    expect(model3dProblems({ ...base, back_stay_order: 'normal' })).not.toContain('back_stay_order');
+  });
+});
+
+describe('bank into the unit (G21)', () => {
+  const ttl: Partial<Model3D> = {
+    spans_m: [200, 230], auxiliary_piers_m: [50, 100, 150], pylon_shape: 'single', pylon_heights_m: [145], pylon_height_ref: 'total',
+    deck_elevation_m: 11, deck_width_m: 34.5, cable_planes: 1, cable_pattern: 'semi_fan', cables_per_side: 33,
+  };
+  const ext = (b: { c: number[]; s: number[] }) => [b.c[0] - b.s[0] / 2, b.c[0] + b.s[0] / 2];
+
+  it('[55, 0]: the start bank runs from −bankL to 55, the end bank is unchanged', () => {
+    const d = build(ttl);
+    const g = build({ ...ttl, bank_into_unit_m: [55, 0] });
+    expect(g.warnings).toEqual(d.warnings);
+    const [s0, s1] = ext(g.banks[0]);
+    expect(s0).toBeCloseTo(ext(d.banks[0])[0], 6);
+    expect(s1).toBeCloseTo(55, 6);
+    expect(ext(d.banks[0])[1]).toBeCloseTo(0, 6);
+    expect(g.banks[1]).toEqual(d.banks[1]);
+    expect(g.banks[0].c[1]).toBe(d.banks[0].c[1]);
+    expect(g.banks[0].s[1]).toBe(d.banks[0].s[1]);
+    expect(g.banks[0].s[2]).toBe(d.banks[0].s[2]);
+    expect(g.piers).toEqual(d.piers);
+  });
+
+  it('end bank: measured from the unit end', () => {
+    const g = build({ ...ttl, bank_into_unit_m: [0, 40] });
+    expect(ext(g.banks[1])[0]).toBeCloseTo(430 - 40, 6);
+  });
+
+  it('clamped to stop 15 m short of the nearest pylon, with a warning', () => {
+    const g = build({ ...ttl, bank_into_unit_m: [195, 300] });
+    expect(g.warnings).toContain('bank_into_unit_m clamped');
+    expect(ext(g.banks[0])[1]).toBeCloseTo(200 - 15, 6);
+    expect(ext(g.banks[1])[0]).toBeCloseTo(200 + 15, 6);
+  });
+
+  it('default [0, 0] is identical to omitting it', () => {
+    expect(JSON.stringify(build({ ...ttl, bank_into_unit_m: [0, 0] }))).toBe(JSON.stringify(build(ttl)));
+  });
+
+  it('validation: two finite numbers >= 0', () => {
+    expect(model3dProblems({ ...base, bank_into_unit_m: [-1, 0] })).toContain('bank_into_unit_m');
+    expect(model3dProblems({ ...base, bank_into_unit_m: [5] } as unknown as Model3D)).toContain('bank_into_unit_m');
+    expect(model3dProblems({ ...base, bank_into_unit_m: [55, Number.NaN] })).toContain('bank_into_unit_m');
+    expect(model3dProblems({ ...base, bank_into_unit_m: [55, 0] })).not.toContain('bank_into_unit_m');
+  });
+});

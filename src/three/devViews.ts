@@ -6,6 +6,9 @@
  * window.__engine.setView({ az: 35, el: 20, target: 'pylon0' | 'main' | 'unit' })
  *   az: degrees off the bridge's perpendicular (0 = side-on, 90 = along the axis from the start end)
  *   el: degrees above the horizontal (negative = from below)
+ * window.__engine.setView({ eye: [x, y, z], look: [x, y, z], fov: 61 })
+ *   free camera in station coordinates (x along the unit from its start, y above water, z across), e.g. a
+ *   deck-level photo position; fov is the vertical field of view in degrees (default 60)
  */
 import * as THREE from 'three';
 import type { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -18,6 +21,10 @@ export interface ViewSpec {
   az?: number;
   el?: number;
   target?: 'pylon0' | 'main' | 'unit';
+  /** free camera: eye and look-at point in station coordinates (both required), vertical fov in degrees */
+  eye?: [number, number, number];
+  look?: [number, number, number];
+  fov?: number;
 }
 
 /** The engine internals this module needs (all private in the engine class). */
@@ -97,6 +104,11 @@ export function installDevViews(engine: BridgeEngine) {
     // stand on the main-span side of pylon 0 (looking back at it)
     const towardMain = Math.sign(mainMid - p0.x) || 1;
     translucentDeck(false);
+
+    if (spec.eye && spec.look) {
+      place(W(g, ...spec.eye), W(g, ...spec.look), spec.fov ?? 60);
+      return;
+    }
 
     switch (spec.preset) {
       case 'three_quarter': {

@@ -95,6 +95,13 @@ interface Model3D {
                                  //   lowest, so all stays on a side cross (concave envelope). Main and back sides, built-in and
                                  //   custom pylons, with or without main/back_stay_deck_m. Deck and pylon anchor positions are
                                  //   unchanged; only the pairing flips. Harp: ignored (warning). Fan: no visible effect
+  back_stay_order?: "normal" | "reversed"; // G20: overrides stay_order on back sides only (main sides keep stay_order).
+                                 //   Unset: back sides follow stay_order. Trần Thị Lý: "reversed" (crossed red back stays,
+                                 //   nested main stays). Harp: ignored (warning "back_stay_order ignored for harp stays")
+  bank_into_unit_m?: [number, number]; // G21, default [0, 0]: the start / end bank slab extends this far into the stayed
+                                 //   unit (metres from station 0 / from the unit end), both >= 0; each is clamped so the
+                                 //   bank stops >= 15 m short of the nearest pylon (warning "bank_into_unit_m clamped").
+                                 //   Piers on the bank keep their geometry. Trần Thị Lý: [55, 0] (west back spans on land)
   deck_closed?: boolean;         // G16: deck is continuous (all closures done) although the bridge is not open. With status
                                  //   under_construction the full deck is drawn with no form travellers; the status is unchanged
   auxiliary_piers_m?: number[];  // auxiliary piers, distances from the unit start (back-stays may anchor over them)

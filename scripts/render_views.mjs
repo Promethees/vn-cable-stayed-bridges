@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // DEV ONLY: render standard 3D views of bridges for photo-vs-model comparison.
 // Starts its own Vite dev server (camera control exists only in dev builds), opens each bridge's
-// 3D view full screen at 1200×800 with labels/dimensions off, and writes PNGs.
+// 3D view full screen at 1200×800 (or --size) with labels/dimensions off, and writes PNGs.
 //
 //   node scripts/render_views.mjs <id…|all> --out <dir> [--views front,side,three_quarter,foot,top]
-//                                [--az <deg> --el <deg> --target pylon0|main|unit] [--url http://localhost:5173]
+//                                [--az <deg> --el <deg> --target pylon0|main|unit]
+//                                [--eye x,y,z --look x,y,z [--fov <deg>]] [--size WxH] [--url http://localhost:5173]
 //
 // See scripts/README.md.
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -15,7 +16,12 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PRESETS = ['front', 'side', 'three_quarter', 'foot', 'top'];
 
 function parseArgs(argv) {
-  const opts = { ids: [], views: PRESETS, out: null, url: null, az: null, el: null, target: null };
+  const opts = { ids: [], views: PRESETS, out: null, url: null, az: null, el: null, target: null, eye: null, look: null, fov: null, size: [1200, 800] };
+  const vec3 = (s, name) => {
+    const v = s.split(',').map(Number);
+    if (v.length !== 3 || v.some((x) => !Number.isFinite(x))) throw new Error(`${name} must be x,y,z (numbers)`);
+    return v;
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const next = () => {
@@ -28,6 +34,14 @@ function parseArgs(argv) {
     else if (a === '--az') opts.az = Number(next());
     else if (a === '--el') opts.el = Number(next());
     else if (a === '--target') opts.target = next();
+    else if (a === '--eye') opts.eye = vec3(next(), '--eye');
+    else if (a === '--look') opts.look = vec3(next(), '--look');
+    else if (a === '--fov') opts.fov = Number(next());
+    else if (a === '--size') {
+      const m = /^(\d+)x(\d+)$/.exec(next());
+      if (!m) throw new Error('--size must be WxH, e.g. 1200x600');
+      opts.size = [Number(m[1]), Number(m[2])];
+    }
     else if (a === '--help' || a === '-h') opts.help = true;
     else if (a.startsWith('--')) throw new Error(`unknown option ${a}`);
     else opts.ids.push(a);
@@ -36,7 +50,8 @@ function parseArgs(argv) {
 }
 
 const USAGE = `usage: node scripts/render_views.mjs <id…|all> --out <dir> [--views ${PRESETS.join(',')}]
-                                    [--az <deg> --el <deg> --target pylon0|main|unit] [--url <dev server>]`;
+                                    [--az <deg> --el <deg> --target pylon0|main|unit]
+                                    [--eye x,y,z --look x,y,z [--fov <deg>]] [--size WxH] [--url <dev server>]`;
 
 const opts = parseArgs(process.argv.slice(2));
 if (opts.help || !opts.ids.length || !opts.out) {
@@ -49,6 +64,12 @@ if (custom) {
   if (opts.az === null || Number.isNaN(opts.az) || opts.el === null || Number.isNaN(opts.el))
     throw new Error('--az and --el are both required (degrees) for a custom view');
   if (opts.target && !['pylon0', 'main', 'unit'].includes(opts.target)) throw new Error('--target must be pylon0, main or unit');
+}
+const free = opts.eye !== null || opts.look !== null || opts.fov !== null;
+if (free) {
+  if (custom) throw new Error('--eye/--look cannot be combined with --az/--el/--target');
+  if (!opts.eye || !opts.look) throw new Error('--eye and --look are both required (station coordinates x,y,z)');
+  if (opts.fov !== null && !(opts.fov > 0 && opts.fov < 180)) throw new Error('--fov must be in (0, 180) degrees');
 }
 
 const data = JSON.parse(readFileSync(join(ROOT, 'data/bridges.json'), 'utf8'));
@@ -90,7 +111,7 @@ try {
   }
   for (const id of ids) {
     if (noModel.includes(id)) continue;
-    const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+    const page = await browser.newPage({ viewport: { width: opts.size[0], height: opts.size[1] } });
     await page.addInitScript(() => {
       try {
         localStorage.setItem('vncsb.m3dHintSeen', '1');
@@ -110,7 +131,9 @@ try {
       content: '.m3d-toolbar,.m3d-badge-wrap,.m3d-keys,.m3d-hint,.m3d-labels{display:none!important}',
     });
     await page.waitForTimeout(600);
-    const shots = custom
+    const shots = free
+      ? [[`eye-${opts.eye.join('_')}`, { eye: opts.eye, look: opts.look, fov: opts.fov ?? 60 }]]
+      : custom
       ? [[`custom-az${opts.az}-el${opts.el}-${opts.target ?? 'unit'}`, { az: opts.az, el: opts.el, target: opts.target ?? 'unit' }]]
       : opts.views.map((v) => [v, { preset: v }]);
     for (const [name, spec] of shots) {

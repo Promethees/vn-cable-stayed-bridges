@@ -43,6 +43,9 @@ export function model3dProblems(v: unknown): string[] {
   if (v.main_stay_deck_m !== undefined && !(Array.isArray(v.main_stay_deck_m) && v.main_stay_deck_m.length === 2 && v.main_stay_deck_m.every((x) => isNum(x) && x >= 0)))
     p.push('main_stay_deck_m');
   if (v.stay_order !== undefined && v.stay_order !== 'normal' && v.stay_order !== 'reversed') p.push('stay_order');
+  if (v.back_stay_order !== undefined && v.back_stay_order !== 'normal' && v.back_stay_order !== 'reversed') p.push('back_stay_order');
+  if (v.bank_into_unit_m !== undefined && !(Array.isArray(v.bank_into_unit_m) && v.bank_into_unit_m.length === 2 && v.bank_into_unit_m.every((x) => isNum(x) && x >= 0)))
+    p.push('bank_into_unit_m');
   if (v.deck_closed !== undefined && typeof v.deck_closed !== 'boolean') p.push('deck_closed');
   if (v.deck_section !== undefined && v.deck_section !== 'box' && v.deck_section !== 'truss') p.push('deck_section');
   if (v.deck_depth_m !== undefined && !(isNum(v.deck_depth_m) && v.deck_depth_m > 0)) p.push('deck_depth_m');

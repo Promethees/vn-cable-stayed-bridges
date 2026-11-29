@@ -623,6 +623,12 @@ export function buildBridgeGeometry(
     warnings.push('stay_order ignored for harp stays');
     reversed = false;
   }
+  // G20: back_stay_order overrides stay_order on back sides only (Trần Thị Lý: crossed back stays, nested main stays)
+  let backReversed = m.back_stay_order ? m.back_stay_order === 'reversed' : reversed;
+  if (m.back_stay_order && pattern === 'harp') {
+    warnings.push('back_stay_order ignored for harp stays');
+    backReversed = false;
+  }
 
   /** anchor zone, leg curve and face offset serving a cable plane of a custom pylon */
   // per-side anchor zones (G8): when any zone names a side, stays on the main / back side use only the zones for
@@ -711,7 +717,7 @@ export function buildBridgeGeometry(
         const n = back ? backCount : perSide;
         for (let j = 0; j < n; j++) {
           const t = n === 1 ? 1 : j / (n - 1); // deck parameter: 0 = nearest the pylon
-          const tp = reversed ? 1 - t : t; // pylon-anchor parameter: 0 = lowest (G19 reverses the pairing)
+          const tp = (back ? backReversed : reversed) ? 1 - t : t; // pylon-anchor parameter: 0 = lowest (G19/G20 reverse the pairing)
           let top: Vec3;
           let x: number;
           if (harp) {
@@ -929,9 +935,19 @@ export function buildBridgeGeometry(
     const c = plan(px, 0, 0);
     return { c: [c[0], h / 2, c[2]], s: [pierT, h, 0.6 * W], yaw: yawAt(px) };
   });
+  // G21: the bank slabs may extend into the stayed unit (Trần Thị Lý: the west back spans stand on land), each
+  // stopping >= 15 m short of the nearest pylon station
+  let b0 = 0;
+  let b1 = 0;
+  if (m.bank_into_unit_m) {
+    const [r0, r1] = m.bank_into_unit_m;
+    b0 = Math.max(0, Math.min(r0, pylonXs[0] - 15));
+    b1 = Math.max(0, Math.min(r1, totalLength - pylonXs[pylonXs.length - 1] - 15));
+    if (b0 < r0 || b1 < r1) warnings.push('bank_into_unit_m clamped');
+  }
   const banks: Box[] = [
-    mapBox({ c: [-bankL / 2, bankH / 2, 0], s: [bankL, bankH, 3 * W] }),
-    mapBox({ c: [totalLength + bankL / 2, bankH / 2, 0], s: [bankL, bankH, 3 * W] }),
+    mapBox({ c: [(-bankL + b0) / 2, bankH / 2, 0], s: [bankL + b0, bankH, 3 * W] }),
+    mapBox({ c: [totalLength + (bankL - b1) / 2, bankH / 2, 0], s: [bankL + b1, bankH, 3 * W] }),
   ];
   for (const p of pylons) {
     p.members = p.members.map((mb) => ({ ...mb, a: mapV(mb.a), b: mapV(mb.b) }));

@@ -113,6 +113,12 @@ export interface Model3D {
    *  farthest ↔ lowest, so all stays on a side cross. Main and back sides, built-in and custom pylons; anchor positions
    *  unchanged; ignored for harp (warning); no visible effect for fan */
   stay_order?: 'normal' | 'reversed';
+  /** G20: stay pairing on back sides only; overrides stay_order there (main sides keep stay_order). Trần Thị Lý:
+   *  crossed red back stays, nested main stays. Unset: back sides follow stay_order. Ignored for harp (warning) */
+  back_stay_order?: 'normal' | 'reversed';
+  /** G21: how far the start / end bank slabs extend into the stayed unit, metres from station 0 / from totalLength
+   *  (default [0, 0]); each clamped so the bank stops ≥ 15 m short of the nearest pylon (warning) */
+  bank_into_unit_m?: [number, number];
   /** G16: the deck is continuous (all closures done) although the bridge is not open: an under-construction bridge
    *  draws the full deck with no form travellers (the status is unchanged) */
   deck_closed?: boolean;
