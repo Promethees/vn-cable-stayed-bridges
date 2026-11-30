@@ -3630,8 +3630,8 @@
     "main_span_m": 200,
     "total_length_m": 1186,
     "cable_stayed_spans": 1,
-    "pylons": "2 tháp chữ H thu hẹp lên đỉnh, 2 dầm ngang",
-    "pylons_en": "2 H pylons tapering inward, 2 cross-beams",
+    "pylons": "2 tháp chữ H, hai cột thẳng đứng song song, 1 dầm ngang phía trên mặt cầu, đỉnh nhọn; thân trụ đặc dưới mặt cầu; dây văng nửa rẻ quạt 2 mặt phẳng",
+    "pylons_en": "2 H pylons with parallel vertical legs, one cross-beam above the deck and pointed tips, on solid wall piers; semi-fan stays in two planes",
     "model3d": {
       "spans_m": [
         85,
@@ -3645,89 +3645,104 @@
       ],
       "pylon_height_ref": "total",
       "cable_planes": 2,
-      "cable_pattern": "harp",
+      "cable_pattern": "semi_fan",
       "deck_width_m": 16.7,
       "confidence": "estimated",
       "pylon_custom": {
-        "description": "Slender H whose legs lean slightly inward toward the top (trapezoid), with two cross-beams above the deck (≈40% and ≈70% of the above-deck height); harp-like stays in two planes.",
+        "description": "H pylon: two straight vertical legs at ±9.5 m (parallel, just outside the 16.7 m deck), tapering slightly to pointed tips 52 m above the deck, joined by one deep cross-beam ≈35 m above the deck (≈2/3 of the above-deck height); no beam between deck and that beam. Below the deck the legs stand on a solid wall pier ≈22 m across × 9 m along with chamfered edges, down to the water. Semi-fan stays in two planes anchored on the legs from ≈24 to ≈49 m above the deck (around and above the beam).",
         "legs": [
           {
             "centerline": [
               [
                 0,
-                -25,
-                -10
-              ],
-              [
-                0,
-                0,
+                -3,
                 -9.5
               ],
               [
                 0,
-                30,
-                -7.5
+                20,
+                -9.5
               ],
               [
                 0,
-                55,
-                -6
+                40,
+                -9.5
+              ],
+              [
+                0,
+                52,
+                -9.5
               ]
             ],
-            "width_base_m": 3.0,
-            "width_top_m": 2.2
+            "width_base_m": 3.4,
+            "width_top_m": 2.4,
+            "depth_base_m": 4.0,
+            "depth_top_m": 3.0
           },
           {
             "centerline": [
               [
                 0,
-                -25,
-                10
-              ],
-              [
-                0,
-                0,
+                -3,
                 9.5
               ],
               [
                 0,
-                30,
-                7.5
+                20,
+                9.5
               ],
               [
                 0,
-                55,
-                6
+                40,
+                9.5
+              ],
+              [
+                0,
+                52,
+                9.5
               ]
             ],
-            "width_base_m": 3.0,
-            "width_top_m": 2.2
+            "width_base_m": 3.4,
+            "width_top_m": 2.4,
+            "depth_base_m": 4.0,
+            "depth_top_m": 3.0
           }
         ],
         "crossbeams_y_m": [
-          -2,
-          22,
-          38
+          35
         ],
+        "crossbeam_depth_m": 4,
+        "pile_cap": {
+          "length_x_m": 9,
+          "width_z_m": 22,
+          "top_y_m": -3,
+          "thickness_m": 25,
+          "chamfer_m": 1.5
+        },
         "anchor_zone": [
           {
-            "y_from_m": 20,
-            "y_to_m": 54,
+            "y_from_m": 24,
+            "y_to_m": 49,
             "leg": 0
           },
           {
-            "y_from_m": 20,
-            "y_to_m": 54,
+            "y_from_m": 24,
+            "y_to_m": 49,
             "leg": 1
           }
         ],
         "mirror_for_other_pylons": true,
         "reference_images": [
-          "https://commons.wikimedia.org/wiki/File:Kien_Bridge.jpg"
+          "https://commons.wikimedia.org/wiki/File:Kien_Bridge.jpg",
+          "user-supplied photo (round 18): oblique view from the bank, both pylons, construction yard in front"
         ]
       },
-      "notes": "One Commons deck-level photo shows two upper beams and inward-tapering legs. Heights estimated. Review r1: 36 stay pairs = 9 per side per plane; deck 16.7 m (vi.wikipedia).",
-      "cables_per_side": 9
+      "notes": "Round 18 (user photo, oblique from the bank, both pylons): the legs are vertical and parallel (not tapering inward), with ONE cross-beam ≈2/3 up the above-deck height and pointed tips; the pylons stand on solid wall piers ≈22 m across that are as tall as the deck is high (pier ≈0.55 × the above-deck height in the photo); the stays are a semi-fan anchored over the top half of the legs, not a harp (Wikipedia says 'harp system', contradicted by the photo). 36 stay pairs (vi.wikipedia) = 9 per side per plane. Deck 16.7 m (vi.wikipedia), concrete box girder ≈3 m deep. Total pylon height kept at 80 m: deck 28 m above water + 52 m above deck (estimated from photo proportions; no published height). Pointed tips drawn as plain leg ends (no spire primitive). Stays white (photo). Review r1: 36 stay pairs = 9 per side per plane; deck 16.7 m (vi.wikipedia).",
+      "deck_elevation_m": 28,
+      "deck_depth_m": 3,
+      "deck_type": "concrete",
+      "cables_per_side": 9,
+      "stay_colour": "white"
     },
     "lat": 20.9134,
     "lng": 106.6236,

@@ -488,8 +488,8 @@ M3D = {
     notes="110+240+240+110 per Thanh Tra / VSL ≈700 m unit (240 m client-confirmed). Pylon heights per Báo Lâm Đồng (centre ≈99.7 m, sides 94.5 m). H shape per Wikipedia. Cable planes/pattern and deck type estimated."),
  "cau-tran-thi-ly": m3d([200, 230], "single", [145], "total", 1, "semi_fan", 34.5, "concrete", conf="verified", cps=33,
     notes="4 × 50 + 230 m stayed unit with the pylon at S5 (VECC, DCCD). Single 145 m pylon (134 m above deck) leaning 12° west. 33 main stays in one central plane, 2 × 15 back stays (ITST)."),
- "cau-kien": m3d([85, 200, 85], "H", [80, 80], "total", 2, "harp", 16.0,
-    notes="200 m main span; harp stays per Wikipedia. Side spans, pylon shape/height and deck width estimated from photos."),
+ "cau-kien": m3d([85, 200, 85], "H", [80, 80], "total", 2, "semi_fan", 16.7,
+    notes="Fallback only: research/shapes/cau-kien.json (round 18) wins. 200 m main span; semi-fan stays (user photo; Wikipedia's 'harp' is contradicted). Side spans and pylon height estimated."),
  "cau-ba-son": m3d([200, 115], "other", [113], "total", 2, "fan", 27.5, "composite",
     notes="Asymmetric: 200 m main span (steel–concrete composite) + 115 m concrete back span; deck 27–28 m; pylon 110 m (WSP) / 113 m (Freyssinet, press). WSP calls it a 'backward sloping and curved pylon'. Pylon form, lean and stay layout measured off Commons photos; see pylon_custom."),
  "cau-ben-rung": m3d([90, 160, 160, 90], "other", [18, 18, 18], "above_deck", 2, "harp", 21.5, "concrete", extradosed=True,
@@ -1397,7 +1397,7 @@ for b in B:
         assert "red pylons" not in b["pylons"] + b["pylons_en"] and "phương dọc cầu" in b["pylons"] and "along the bridge axis" in b["pylons_en"], b
         assert "2/9/2025" in b["notes"] and "32 m" in b["notes"] and "32 m" in m["notes"], (b["notes"], m["notes"])
         assert any("datphuong" in u for u in b["sources"]) and any("baoxaydung" in u for u in b["sources"]), b["sources"]
-    assert b["id"] in ("cau-dai-ngai-1", "cau-cua-hoi", "cau-my-thuan-2") or "chamfer_m" not in m.get("pylon_custom", {}).get("pile_cap", {}), (b["id"], "G18 opt-in")
+    assert b["id"] in ("cau-dai-ngai-1", "cau-cua-hoi", "cau-my-thuan-2", "cau-kien") or "chamfer_m" not in m.get("pylon_custom", {}).get("pile_cap", {}), (b["id"], "G18 opt-in")
     if b["id"] == "cau-dai-ngai-1":   # round 11 (brief-r11-dai-ngai.md): official render, A legs on a chamfered cap, slotted blades
         pc = m["pylon_custom"]
         assert m["spans_m"] == [210, 450, 210] and b["span_arrangement"] == "210 + 450 + 210 m" and b["width_m"] == 21.5 and b["lanes"] == 4, b
