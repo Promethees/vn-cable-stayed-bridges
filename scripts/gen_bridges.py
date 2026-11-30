@@ -741,7 +741,7 @@ CW = "https://commons.wikimedia.org/wiki/File:"
 # Trần Thị Lý (round 7, research/model-review/brief-r7-tran-thi-ly.md): leaning blade mast (leg 0) on an oval
 # S5 pier (leg 1) and a low rounded pile cap; shared by PYLON, the shape file and REVIEW_R1.
 TTL_PYLON = {
-    "description": "Single straight RC blade on the deck centreline at pier S5, leaning 12° west (back, away from the 230 m span); V-section tapering from ≈11 m deep along the bridge at deck level to ≈4.5 m at the flat top (glass lantern, 134 m above deck). Rigid with the deck, seated on a wide oval pier and pile cap at the waterline. Main span: one central plane of 33 white stays anchored 48–126 m up the mast. Back stays: two planes of 15 orange stays leave the mast faces (68–126 m), splay outward past the deck edges and anchor in the ground of the west bank beside the approach road, in two diagonal rows from ≈18.5 m off the centreline ≈50 m west of abutment S1 to ≈35 m off ≈70 m west of S1 (250–270 m behind the pylon); crossed pairing (highest mast anchor ↔ inner, nearer ground anchor) gives each warped plane a waist.",
+    "description": "Single straight RC blade on the deck centreline at pier S5, leaning 12° west (back, away from the 230 m span); V-section tapering from ≈11 m deep along the bridge at deck level to ≈4.5 m at the flat top (glass lantern, 134 m above deck). Rigid with the deck, seated on a wide oval pier and pile cap at the waterline. Main span: one central plane of 33 white stays anchored 48–126 m up the mast. Back stays: two planes of 15 orange stays leave the mast faces (68–126 m), splay outward past the deck edges and anchor in the ground of the west bank beside the approach road, in two rows perpendicular to the bridge axis, ≈60 m west of abutment S1 (260 m behind the pylon), from ≈18.5 to ≈35 m off the centreline (satellite image); crossed pairing (highest mast anchor ↔ inner, nearer ground anchor) gives each warped plane a waist.",
     "legs": [
         {"centerline": [[0.4, -2, 0], [-13.8, 65, 0], [-28.5, 134, 0]],
          "width_base_m": 6, "width_top_m": 4, "depth_base_m": 11, "depth_top_m": 4.5},
@@ -1047,12 +1047,12 @@ REVIEW_R1 = {
                                 "cable_pattern": "semi_fan", "cables_per_side": 33, "back_stay_count": 15,
                                 "back_stay_order": "reversed", "bank_into_unit_m": [55, 0],   # round 16 (brief-r16-tran-thi-ly-stays.md): G20, G21
                                 # round 17 (brief-r17-tran-thi-ly-anchorage.md): G22 ground anchors on the west bank replace back_stay_deck_m
-                                "back_stay_ground": {"from": [250, 18.5, 5.5], "to": [270, 35, 5.5], "plinth": {"width_m": 3, "height_m": 1.5}},
+                                "back_stay_ground": {"from": [260, 18.5, 5.5], "to": [260, 35, 5.5], "plinth": {"width_m": 3, "height_m": 1.5}},
                                 "pylon_colour": "white", "stay_colour": "white", "back_stay_colour": "orange", "confidence": "verified",
                                 "pylon_custom": TTL_PYLON},
         "nav": nav(7, 50, "navigation clearance BxH = 50 × 7 m", "https://vecc.com.vn/project/cau-nguyen-van-troi-tran-thi-ly-thanh-pho-da-nang/?lang=en"),
-        "bridge": {"pylons": "1 tháp BTCT nghiêng 12° về phía Tây, tiết diện chữ V, cao 145 m (134 m trên mặt cầu); dây văng 3 mặt phẳng: 33 dây nhịp chính (1 mặt phẳng giữa), 30 dây neo sau màu cam (2 mặt phẳng xoắn, dây đan chéo) choãi ra ngoài mép cầu, neo xuống đất ở bờ Tây hai bên đường dẫn, cách mố S1 ≈50–70 m",
-                   "pylons_en": "1 RC pylon leaning 12° west, V-section, 145 m (134 m above deck); three stay planes: 33 main-span stays in one central plane, 30 orange back stays in two twisted planes of crossed stays, splaying past the deck edges to ground anchors on the west bank on both sides of the approach road, ≈50–70 m beyond abutment S1"},
+        "bridge": {"pylons": "1 tháp BTCT nghiêng 12° về phía Tây, tiết diện chữ V, cao 145 m (134 m trên mặt cầu); dây văng 3 mặt phẳng: 33 dây nhịp chính (1 mặt phẳng giữa), 30 dây neo sau màu cam (2 mặt phẳng xoắn, dây đan chéo) choãi ra ngoài mép cầu, neo xuống đất ở bờ Tây hai bên đường dẫn, cách mố S1 ≈60 m, hàng neo vuông góc với trục cầu",
+                   "pylons_en": "1 RC pylon leaning 12° west, V-section, 145 m (134 m above deck); three stay planes: 33 main-span stays in one central plane, 30 orange back stays in two twisted planes of crossed stays, splaying past the deck edges to ground anchors on the west bank on both sides of the approach road, in rows perpendicular to the bridge ≈60 m beyond abutment S1"},
     },  # round-7 notes live in the shape file
     "cau-kien": {"set": {"cables_per_side": 9, "deck_width_m": 16.7}, "note": "36 stay pairs = 9 per side per plane; deck 16.7 m (vi.wikipedia)."},
     "cau-ba-son": {"scale_y": 0.92, "set": {"cables_per_side": 14}, "note": "56 stay bundles = 14 per side per plane; 113 m (vi.wikipedia)."},
@@ -1111,7 +1111,7 @@ EXPECT_R1 = {
     "cau-tran-thi-ly": {"pylon_colour": "white", "stay_colour": "white", "back_stay_colour": "orange", "back_stay_planes": 2,
                         "spans_m": [200, 230], "auxiliary_piers_m": [50, 100, 150], "deck_elevation_m": 11, "deck_width_m": 34.5,
                         "cable_pattern": "semi_fan", "cables_per_side": 33, "back_stay_count": 15,
-                        "back_stay_ground": {"from": [250, 18.5, 5.5], "to": [270, 35, 5.5], "plinth": {"width_m": 3, "height_m": 1.5}},
+                        "back_stay_ground": {"from": [260, 18.5, 5.5], "to": [260, 35, 5.5], "plinth": {"width_m": 3, "height_m": 1.5}},
                         "back_stay_order": "reversed", "bank_into_unit_m": [55, 0], "confidence": "verified"},
     "cau-cua-hoi": {"pylon_colour": "white", "stay_colour": "#d0313d", "colour_mode": "vivid", "deck_elevation_m": 26.0, "deck_crest_m": 2.6,
                     "cables_per_side": 11, "cable_pattern": "semi_fan"},
@@ -1269,9 +1269,10 @@ for b in B:
         assert "crossed" in pc["description"] and "west bank" in pc["description"] and "Round 16" in m["notes"], pc["description"]
         # round 17 (brief-r17-tran-thi-ly-anchorage.md): back stays anchored in the ground of the west bank (G22), orange
         assert "back_stay_deck_m" not in m and m["back_stay_colour"] == "orange", m
-        assert m["back_stay_ground"] == {"from": [250, 18.5, 5.5], "to": [270, 35, 5.5], "plinth": {"width_m": 3, "height_m": 1.5}}, m
+        assert m["back_stay_ground"] == {"from": [260, 18.5, 5.5], "to": [260, 35, 5.5], "plinth": {"width_m": 3, "height_m": 1.5}}, m
         assert "màu cam" in b["pylons"] and "neo xuống đất" in b["pylons"] and "màu đỏ" not in b["pylons"], b["pylons"]
         assert "orange" in b["pylons_en"] and "ground anchors" in b["pylons_en"] and "girder end" not in b["pylons_en"], b["pylons_en"]
+        assert "perpendicular to the bridge axis" in pc["description"] and "diagonal" not in pc["description"], pc["description"]
         assert "anchor in the ground" in pc["description"] and "converging on the last" not in pc["description"], pc["description"]
         assert "Round 17" in m["notes"] and "aerial" in m["notes"] and any("aerial" in r for r in pc["reference_images"]), m["notes"]
     if b["id"] == "cau-rach-mieu-2":  # round 7: H pylon with an upper strut, no aux piers, crested deck, pile cap

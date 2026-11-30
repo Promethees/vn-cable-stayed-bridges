@@ -124,7 +124,7 @@ export interface Model3D {
    *  the unit end, on the bank), z ≥ 0 lateral offset mirrored per back plane (plane 0 → −z, plane 1 → +z; one plane:
    *  z as given), y ≥ 0 height above water. back_stay_count / back_stay_planes / back_stay_order apply unchanged; wins
    *  over back_stay_deck_m (warning); ignored for harp (warning). Optional concrete plinth along each anchor row.
-   *  Trần Thị Lý: from [250, 18.5, 5.5] to [270, 35, 5.5] (west bank beside the approach road) */
+   *  Trần Thị Lý: from [260, 18.5, 5.5] to [260, 35, 5.5] (west bank beside the approach road, rows perpendicular to the axis) */
   back_stay_ground?: {
     from: [number, number, number];
     to: [number, number, number];

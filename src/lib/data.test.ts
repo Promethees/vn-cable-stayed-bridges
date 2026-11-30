@@ -316,24 +316,24 @@ describe.each(files)('%s', (file) => {
     expect(main).toHaveLength(33);
     expect(back).toHaveLength(30);
     expect(main.every((c) => c.deck[2] === 0 && c.deck[0] > 200)).toBe(true);
-    // round 17 (G22): every back stay anchors in the ground of the west bank, 50–70 m west of S1 (250–270 m behind the
+    // round 17 (G22): every back stay anchors in the ground of the west bank, ≈60 m west of S1 (round 18: rows perpendicular to the axis, 260 m behind the
     // pylon), 5.5 m above water (plinth tops, 1.5 m proud of the 4 m bank), 18.5–35 m off the centreline, outside the deck edges (±17.25); none lands on the deck
     expect(b.model3d.back_stay_deck_m).toBeUndefined();
-    expect(b.model3d.back_stay_ground).toEqual({ from: [250, 18.5, 5.5], to: [270, 35, 5.5], plinth: { width_m: 3, height_m: 1.5 } });
+    expect(b.model3d.back_stay_ground).toEqual({ from: [260, 18.5, 5.5], to: [260, 35, 5.5], plinth: { width_m: 3, height_m: 1.5 } });
     expect(b.model3d.back_stay_colour).toBe('orange');
     expect(g.colours.backStay).toBe('orange');
     expect(back.every((c) => c.ground === true && c.deck[1] === 5.5)).toBe(true);
-    expect(back.every((c) => c.deck[0] <= -50 + 1e-9 && c.deck[0] >= -70 - 1e-9)).toBe(true);
+    expect(back.every((c) => Math.abs(c.deck[0] + 60) < 1e-9)).toBe(true);
     expect(back.every((c) => Math.abs(c.deck[2]) >= 18.5 - 1e-9 && Math.abs(c.deck[2]) <= 35 + 1e-9)).toBe(true);
     expect(g.anchorBlocks).toHaveLength(2);
-    expect(g.bounds.min[0]).toBeLessThanOrEqual(-70);
-    // round 16: crossed back stays (G20): in each back plane the ground anchor nearest the pylon (inner row end) gets
+    expect(g.bounds.min[0]).toBeLessThanOrEqual(-60);
+    // round 16: crossed back stays (G20): in each back plane the inner row end (nearest the deck edge) gets
     // the highest mast anchor (≈ E + 126) and the farthest one the lowest (≈ E + 68); the main stays stay nested
     expect(b.model3d.back_stay_order).toBe('reversed');
     expect(b.model3d.stay_order).toBeUndefined();
     const E = g.deckY(200);
     for (const sg of [-1, 1]) {
-      const plane = back.filter((c) => Math.sign(c.deck[2]) === sg).sort((u, v) => v.deck[0] - u.deck[0]); // nearest the pylon first
+      const plane = back.filter((c) => Math.sign(c.deck[2]) === sg).sort((u, v) => Math.abs(u.deck[2]) - Math.abs(v.deck[2])); // inner row end first (round 18: one station)
       expect(plane).toHaveLength(15);
       expect(Math.abs(plane[0].deck[2])).toBeCloseTo(18.5, 6);
       expect(Math.abs(plane[14].deck[2])).toBeCloseTo(35, 6);

@@ -633,7 +633,7 @@ export function buildBridgeGeometry(
     warnings.push('back_stay_order ignored for harp stays');
     backReversed = false;
   }
-  // G22: back stays anchored in the ground (Trần Thị Lý: two diagonal rows on the west bank beside the approach road).
+  // G22: back stays anchored in the ground (Trần Thị Lý: two rows perpendicular to the axis on the west bank beside the approach road).
   // Stay t lands at from + (to − from)·t, [d along the bridge from the pylon toward the unit end, z mirrored per plane,
   // y above water]; it may lie beyond the unit end. Wins over back_stay_deck_m; harp ignores it.
   let ground = m.back_stay_ground;

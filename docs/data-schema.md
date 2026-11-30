@@ -114,8 +114,8 @@ interface Model3D {
   };                             //   back_stay_count / back_stay_planes / back_stay_order apply unchanged. Wins over
                                  //   back_stay_deck_m (warning "back_stay_deck_m ignored (back_stay_ground)"); harp:
                                  //   ignored (warning). Anchors beyond the unit end below the 4 m bank top: warning
-                                 //   "back_stay_ground below bank top". Trần Thị Lý: from [250, 18.5, 5.5] to [270, 35, 5.5],
-                                 //   plinth 3 × 1.5 m (two diagonal rows on the west bank beside the approach road)
+                                 //   "back_stay_ground below bank top". Trần Thị Lý: from [260, 18.5, 5.5] to [260, 35, 5.5],
+                                 //   plinth 3 × 1.5 m (two rows perpendicular to the axis on the west bank beside the approach road)
   deck_closed?: boolean;         // G16: deck is continuous (all closures done) although the bridge is not open. With status
                                  //   under_construction the full deck is drawn with no form travellers; the status is unchanged
   auxiliary_piers_m?: number[];  // auxiliary piers, distances from the unit start (back-stays may anchor over them)
